@@ -1,0 +1,522 @@
+<!-- Payment Links Section -->
+<section class="paypal-payment-links-section" id="payment-links">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-badge">PayPal Integration</span>
+      <h2>Payment Links That Get You Paid Faster</h2>
+      <p>Generate a secure PayPal payment link for any invoice and share it with your client in seconds. No manual follow-ups, no chasing payments.</p>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="payment-links-grid">
+      <!-- Feature 1: One-Click Link Generation -->
+      <article class="payment-link-card">
+        <div class="card-icon">
+          <svg><!-- link icon --></svg>
+        </div>
+        <h3>One-Click Link Generation</h3>
+        <p>Turn any TimeCamp invoice into a payable PayPal link instantly. No coding, no manual setup.</p>
+      </article>
+
+      <!-- Feature 2: Real-Time Payment Tracking -->
+      <article class="payment-link-card">
+        <div class="card-icon">
+          <svg><!-- tracking/status icon --></svg>
+        </div>
+        <h3>Real-Time Payment Tracking</h3>
+        <p>Invoice status updates automatically from <strong>Pending</strong> to <strong>Paid</strong> the moment your client pays via PayPal.</p>
+      </article>
+
+      <!-- Feature 3: Share Anywhere -->
+      <article class="payment-link-card">
+        <div class="card-icon">
+          <svg><!-- share/email icon --></svg>
+        </div>
+        <h3>Share Anywhere</h3>
+        <p>Embed the link in an email, paste it into a chat, or add it to a PDF invoice. Your client pays in one click.</p>
+      </article>
+    </div>
+
+    <!-- Demo / Interactive Element -->
+    <div class="payment-link-demo">
+      <h3>See It in Action</h3>
+      <p>Enter a sample amount and generate a test PayPal payment link.</p>
+      <div class="demo-form">
+        <label for="demo-amount">Invoice Amount (USD)</label>
+        <input type="number" id="demo-amount" min="1" step="0.01" value="250.00" placeholder="e.g. 250.00" />
+        <label for="demo-description">Description</label>
+        <input type="text" id="demo-description" value="Web Development Services - October 2026" placeholder="e.g. Consulting Services" />
+        <button type="button" id="generate-payment-link-btn" class="cta-button">
+          Generate Payment Link
+        </button>
+      </div>
+
+      <!-- Result Container -->
+      <div id="payment-link-result" class="payment-link-result" style="display: none;">
+        <p>Your payment link is ready:</p>
+        <a href="#" id="payment-link-anchor" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" id="copy-payment-link-btn" class="copy-button">Copy Link</button>
+      </div>
+
+      <!-- Loading / Error States -->
+      <div id="payment-link-loading" style="display: none;">Generating your link…</div>
+      <div id="payment-link-error" style="display: none; color: red;"></div>
+    </div>
+
+    <!-- CTA Footer -->
+    <div class="section-cta">
+      <p>Available on <strong>Starter, Premium, and Ultimate</strong> plans.</p>
+      <a href="/signup" class="cta-button cta-button--primary">Start Free Trial</a>
+    </div>
+  </div>
+</section>/* ============================================
+   PayPal Payment Links Section Styles
+   ============================================ */
+
+.paypal-payment-links-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.paypal-payment-links-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.paypal-payment-links-section .section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3.5rem;
+}
+
+.paypal-payment-links-section .section-badge {
+  display: inline-block;
+  background: #0070ba; /* PayPal blue */
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.paypal-payment-links-section .section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+.paypal-payment-links-section .section-header p {
+  font-size: 1.125rem;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Feature Grid */
+.payment-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.payment-link-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.payment-link-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.payment-link-card .card-icon {
+  width: 48px;
+  height: 48px;
+  background: #e8f0fe;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.payment-link-card .card-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: #0070ba;
+  fill: none;
+  stroke-width: 2;
+}
+
+.payment-link-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 0.75rem;
+}
+
+.payment-link-card p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Demo Section */
+.payment-link-demo {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.payment-link-demo h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.payment-link-demo > p {
+  text-align: center;
+  color: #666;
+  margin: 0 0 1.5rem;
+}
+
+.demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.demo-form label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+.demo-form input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.demo-form input:focus {
+  outline: none;
+  border-color: #0070ba;
+  box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.15);
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 0.875rem 1.75rem;
+  background: #0070ba;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.cta-button:hover {
+  background: #005a96;
+}
+
+.cta-button--primary {
+  background: #1a1a2e;
+}
+
+.cta-button--primary:hover {
+  background: #2d2d44;
+}
+
+/* Result */
+.payment-link-result {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  word-break: break-all;
+}
+
+.payment-link-result p {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+  color: #166534;
+}
+
+.payment-link-result a {
+  color: #0070ba;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.copy-button {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  border: 1px solid #0070ba;
+  color: #0070ba;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.copy-button:hover {
+  background: #0070ba;
+  color: #fff;
+}
+
+/* CTA Footer */
+.paypal-payment-links-section .section-cta {
+  text-align: center;
+}
+
+.paypal-payment-links-section .section-cta p {
+  color: #555;
+  margin: 0 0 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .paypal-payment-links-section .section-header h2 {
+    font-size: 1.875rem;
+  }
+  .payment-link-demo {
+    padding: 1.5rem;
+  }
+}/**
+ * PayPal Payment Links - Frontend Logic
+ * 
+ * This script handles:
+ * 1. Calling your backend to create a PayPal payment link via the REST API.
+ * 2. Displaying the generated link and enabling copy-to-clipboard.
+ * 
+ * IMPORTANT: Never expose your PayPal Client Secret in frontend code.
+ * The API call to create a payment link must be proxied through your server.
+ */
+
+(function () {
+  'use strict';
+
+  const generateBtn = document.getElementById('generate-payment-link-btn');
+  const amountInput = document.getElementById('demo-amount');
+  const descriptionInput = document.getElementById('demo-description');
+  const resultBox = document.getElementById('payment-link-result');
+  const linkAnchor = document.getElementById('payment-link-anchor');
+  const copyBtn = document.getElementById('copy-payment-link-btn');
+  const loadingEl = document.getElementById('payment-link-loading');
+  const errorEl = document.getElementById('payment-link-error');
+
+  // Replace with your backend endpoint that proxies the PayPal API call.
+  const BACKEND_CREATE_LINK_URL = '/api/paypal/create-payment-link';
+
+  function setLoading(isLoading) {
+    loadingEl.style.display = isLoading ? 'block' : 'none';
+    generateBtn.disabled = isLoading;
+  }
+
+  function showError(message) {
+    errorEl.textContent = message;
+    errorEl.style.display = 'block';
+    resultBox.style.display = 'none';
+  }
+
+  function hideError() {
+    errorEl.style.display = 'none';
+  }
+
+  async function generatePaymentLink() {
+    hideError();
+    setLoading(true);
+
+    const amount = parseFloat(amountInput.value);
+    const description = descriptionInput.value.trim() || 'TimeCamp Invoice Payment';
+
+    if (isNaN(amount) || amount <= 0) {
+      showError('Please enter a valid positive amount.');
+      setLoading(false);
+      return;
+    }
+
+    try {
+      // Call YOUR backend, which will securely call PayPal's REST API.
+      const response = await fetch(BACKEND_CREATE_LINK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: amount.toFixed(2),
+          currency: 'USD',
+          description: description,
+        }),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.message || 'Failed to create payment link.');
+      }
+
+      const data = await response.json();
+
+      // The backend should return the PayPal payment_link URL.
+      // Expected shape: { payment_link: "https://www.paypal.com/..." }
+      if (!data.payment_link) {
+        throw new Error('Backend did not return a payment link.');
+      }
+
+      linkAnchor.href = data.payment_link;
+      linkAnchor.textContent = data.payment_link;
+      resultBox.style.display = 'block';
+    } catch (err) {
+      console.error('Payment link generation error:', err);
+      showError(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function copyLinkToClipboard() {
+    const link = linkAnchor.href;
+    if (!link || link === '#') return;
+
+    navigator.clipboard
+      .writeText(link)
+      .then(() => {
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 2000);
+      })
+      .catch(() => {
+        // Fallback for older browsers
+        linkAnchor.select();
+        document.execCommand('copy');
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy Link';
+        }, 2000);
+      });
+  }
+
+  // Event listeners
+  generateBtn.addEventListener('click', generatePaymentLink);
+  copyBtn.addEventListener('click', copyLinkToClipboard);
+})();// server/routes/paypal.js
+const express = require('express');
+const router = express.Router();
+const fetch = require('node-fetch'); // or native fetch in Node 18+
+
+// Cache the access token in memory (simplified example)
+let cachedToken = null;
+let tokenExpiry = 0;
+
+async function getPayPalAccessToken() {
+  if (cachedToken && Date.now() < tokenExpiry) return cachedToken;
+
+  const clientId = process.env.PAYPAL_CLIENT_ID;
+  const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+  const baseUrl = 'https://api-m.sandbox.paypal.com'; // Use api.paypal.com for live
+
+  const auth = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+
+  const res = await fetch(`${baseUrl}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${auth}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: 'grant_type=client_credentials',
+  });
+
+  if (!res.ok) throw new Error('Failed to get PayPal access token');
+
+  const data = await res.json();
+  cachedToken = data.access_token;
+  tokenExpiry = Date.now() + (data.expires_in - 60) * 1000; // refresh 1 min early
+  return cachedToken;
+}
+
+router.post('/create-payment-link', async (req, res) => {
+  try {
+    const { amount, currency = 'USD', description } = req.body;
+
+    if (!amount || parseFloat(amount) <= 0) {
+      return res.status(400).json({ message: 'Invalid amount.' });
+    }
+
+    const accessToken = await getPayPalAccessToken();
+    const baseUrl = 'https://api-m.sandbox.paypal.com';
+
+    // PayPal Payment Links & Buttons API
+    const response = await fetch(`${baseUrl}/v1/checkout/payment-resources`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+        'PayPal-Request-Id': `tc-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+      },
+      body: JSON.stringify({
+        integration_mode: 'LINK',
+        type: 'BUY_NOW',
+        reusable: 'MULTIPLE',
+        return_url: 'https://your-domain.com/thank-you',
+        line_items: [
+          {
+            name: description || 'TimeCamp Invoice Payment',
+            unit_amount: {
+              currency_code: currency,
+              value: String(amount),
+            },
+          },
+        ],
+      }),
+    });
+
+    if (!response.ok) {
+      const errBody = await response.text();
+      console.error('PayPal API error:', errBody);
+      return res.status(502).json({ message: 'PayPal API error.' });
+    }
+
+    const data = await response.json();
+
+    // Extract the payment_link URL from the response
+    const linkObj = data.links?.find((l) => l.rel === 'payment_link');
+    if (!linkObj || !linkObj.href) {
+      return res.status(502).json({ message: 'No payment link returned.' });
+    }
+
+    res.json({ payment_link: linkObj.href });
+  } catch (err) {
+    console.error('Error creating payment link:', err);
+    res.status(500).json({ message: 'Internal server error.' });
+  }
+});
+
+module.exports = router;
