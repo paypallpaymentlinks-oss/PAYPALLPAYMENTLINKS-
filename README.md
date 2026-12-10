@@ -1,55 +1,71 @@
 # PayLink — PayPal Payment Links
 
-A small marketing page plus an optional Node backend that creates PayPal
-payment links for invoices.
+A working invoice-to-payment-link site. Enter your PayPal email or PayPal.Me
+username, fill in the invoice, and get a real PayPal checkout link you can share.
+Everything runs in the browser; there is no server required for the static site.
 
-## What was wrong
+## How the real links work
 
-The original `index.html` contained four different things in one file:
+- **PayPal email** → builds a PayPal *Payments Standard* checkout URL
+  (`cmd=_xclick`) with the amount, currency, invoice number, and description.
+  Money is sent to that PayPal account.
+- **PayPal.Me username** (e.g. `@yourname`) → builds a
+  `https://www.paypal.me/yourname/AMOUNT` link.
 
-1. an HTML fragment (no `<html>`, `<head>`, or `<body>`),
-2. a block of CSS with no `<style>` tag,
-3. a block of JavaScript with no `<script>` tag,
-4. a Node/Express route file.
+PayPal processes the payment. This site never sees a password or card number.
 
-Because the CSS and JS were not wrapped or linked, the browser showed them as
-plain text and the page had no styling or behaviour. This version splits those
-pieces into proper files.
+## What changed from the original
 
-## Structure
+The original `index.html` had four things in one file: an HTML fragment, raw CSS,
+raw JavaScript, and a Node/Express route. With no `<style>`/`<script>` tags or
+document structure, the browser displayed the code as text and nothing worked.
+
+Now:
 
 ```
-index.html              full page
-styles.css              all styles
-app.js                  form logic, demo fallback, copy button
+index.html              full page (hero, builder, pricing, FAQ, footer)
+styles.css              responsive styling
+app.js                  validation, preview, real PayPal links, history
 server/index.js         optional Express server
-server/routes/paypal.js PayPal API proxy (keeps secrets server-side)
+server/routes/paypal.js optional PayPal REST API proxy (for API-based links)
 server/.env.example     environment template
 ```
 
-## Run locally (static only)
+## Features
 
-Just open `index.html`, or serve the folder:
+- Full invoice form: invoice number, client, email, amount + currency, description,
+  due date, note, and your PayPal account.
+- Live invoice preview while you type.
+- Real PayPal checkout links.
+- Copy, native share, and “download invoice” as a text file.
+- Recent links saved in `localStorage` (this browser only), with delete/clear.
+- Responsive layout with a mobile menu.
+
+## Run locally
 
 ```bash
+cd ~/PAYPALLPAYMENTLINKS-
 python3 -m http.server 8080
+# open http://localhost:8080
 ```
 
-The demo button works without a backend: it generates a clearly-labelled
-sample link instead of a live PayPal link.
+## Optional: PayPal REST API backend
 
-## Run with real PayPal links
+The static site works on its own. If you want server-created *Payment Links*
+(resources created through the PayPal API), use the bundled server:
 
 ```bash
 cd server
 npm install
-cp .env.example .env      # then edit .env with your PayPal credentials
+cp .env.example .env      # add your PayPal credentials
 node index.js
 ```
 
-Then open http://localhost:3000.
+Then set the API URL before `app.js`, for example in `index.html`:
 
-Environment variables:
+```html
+<script>window.PAYLINK_API_URL = "https://your-server.example.com/api/paypal/create-payment-link";</script>
+```
 
 | Variable | Meaning |
 | --- | --- |
@@ -61,14 +77,11 @@ Environment variables:
 
 ## Deploy
 
-- **Static page:** GitHub Pages serves `index.html`, `styles.css`, and `app.js`
-  directly.
-- **Real links:** deploy `server/` to any Node host (Render, Railway, Fly.io,
-  etc.) and set `window.PAYLINK_API_URL` before `app.js`, or keep the default
-  `/api/paypal/create-payment-link` path and proxy requests to it.
+GitHub Pages serves `index.html`, `styles.css`, and `app.js` directly. No build
+step. Push to `main` and the site updates.
 
 ## Security notes
 
 - Never commit PayPal secrets; they live in `server/.env` (git-ignored).
-- Card details are entered on PayPal, not on this site.
-- This is a demo project and is not affiliated with PayPal.
+- Card details are entered on PayPal, not on this page.
+- PayLink is an independent tool and is not affiliated with PayPal.
