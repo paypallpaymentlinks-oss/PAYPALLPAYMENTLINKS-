@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayPal — Send, Receive & Manage Money</title>
+<style>
+:root {
+  --navy: #003087;
+  --blue: #0070BA;
+  --blue-dark: #005EA6;
+  --sky: #009CDE;
+  --yellow: #FFC439;
+  --yellow-dark: #F2B71E;
+  --ink: #2C2E2F;
+  --muted: #687173;
+  --line: #E6E8EA;
+  --bg: #F5F7FA;
+  --white: #fff;
+  --green: #1A9B5B;
+  --red: #D9363E;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(0, 48, 135, .07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, "PayPal Open", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.hidden { display: none !important; }
+h1 { font-size: 26px; font-weight: 700; color: var(--ink); }
+h2 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.hint { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; cursor: pointer; font: inherit; font-weight: 700;
+  border-radius: 999px; padding: 12px 24px; transition: background .15s, transform .05s, box-shadow .15s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(.985); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-block { width: 100%; }
+.btn-sm { padding: 8px 16px; font-size: 13.5px; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-yellow { background: var(--yellow); color: var(--navy); }
+.btn-yellow:hover { background: var(--yellow-dark); }
+.btn-ghost { background: transparent; color: var(--blue); border: 1.5px solid #c9d6ea; }
+.btn-ghost:hover { background: #eef4fb; }
+.btn-ghost-dark { background: #fff; color: var(--navy); border: 1.5px solid #cfd8e6; }
+.btn-ghost-dark:hover { background: #f2f6fc; }
+.btn-danger { background: #fdecec; color: var(--red); border: 1.5px solid #f5c2c5; }
+.btn-danger:hover { background: #fbdcdc; }
+.link-btn { background: none; border: 0; color: var(--blue); font: inherit; font-weight: 600; cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+
+/* logo */
+.pp-mark { width: 30px; height: 36px; display: block; }
+.wordmark { font-style: italic; font-weight: 800; font-size: 24px; letter-spacing: -.5px; line-height: 1; }
+.wordmark .pay { color: var(--navy); }
+.wordmark .pal { color: var(--sky); }
+.wordmark sup { font-size: 9px; font-style: normal; color: var(--navy); margin-left: 1px; }
+.logo, .auth-logo { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+
+/* auth */
+.auth-wrap { min-height: 100vh; display: grid; grid-template-columns: 1.05fr .95fr; background: #fff; }
+.auth-brand {
+  background: linear-gradient(150deg, #001d5c 0%, var(--navy) 45%, var(--blue) 100%);
+  color: #fff; padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;
+}
+.auth-brand::after {
+  content: ""; position: absolute; width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,156,222,.35), transparent 65%); right: -140px; bottom: -160px;
+}
+.auth-brand .auth-logo { margin-bottom: 40px; }
+.auth-brand .wordmark { font-size: 34px; }
+.auth-brand .wordmark .pay { color: #fff; }
+.auth-brand .wordmark .pal { color: #7ed0f5; }
+.auth-brand .wordmark sup { color: #9fc3ef; }
+.auth-brand .pp-mark { width: 40px; height: 48px; }
+.auth-brand h1 { color: #fff; font-size: 38px; line-height: 1.18; max-width: 480px; margin-bottom: 18px; }
+.auth-brand p { color: #c9dbf5; max-width: 440px; font-size: 16px; }
+.auth-points { list-style: none; margin-top: 32px; display: grid; gap: 12px; color: #e6f1ff; font-weight: 500; position: relative; z-index: 1; }
+.auth-card { display: flex; flex-direction: column; justify-content: center; padding: 48px; max-width: 520px; width: 100%; margin: 0 auto; }
+.auth-tabs { display: flex; gap: 6px; background: #eef2f7; padding: 5px; border-radius: 999px; margin-bottom: 24px; }
+.auth-tab { flex: 1; border: 0; background: transparent; padding: 10px; border-radius: 999px; font: inherit; font-weight: 700; color: var(--muted); cursor: pointer; }
+.auth-tab.active { background: #fff; color: var(--navy); box-shadow: 0 1px 5px rgba(0,0,0,.08); }
+.auth-form h2 { margin-bottom: 20px; font-size: 22px; }
+.auth-form { display: grid; gap: 16px; }
+.auth-form label, .form label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: #3a4446; }
+
+input, select {
+  width: 100%; padding: 11px 13px; border: 1.5px solid #cfd6dd; border-radius: 9px;
+  font: inherit; background: #fff; color: var(--ink); transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,112,186,.16); }
+
+/* topbar */
+.topbar { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+.topbar-inner { max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 28px; }
+.nav { display: flex; gap: 4px; flex: 1; }
+.nav-btn {
+  border: 0; background: transparent; font: inherit; font-weight: 600; color: #4a5457;
+  padding: 9px 15px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.nav-btn:hover { background: #f0f4f9; color: var(--navy); }
+.nav-btn.active { background: #e8f1fb; color: var(--blue); }
+.userbox { display: flex; align-items: center; gap: 10px; }
+.user-chip { font-size: 13.5px; font-weight: 600; color: var(--ink); max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.container { max-width: 1160px; margin: 0 auto; padding: 30px 24px 70px; }
+.view > h1 { margin-bottom: 20px; }
+
+/* home */
+.welcome-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; gap: 16px; }
+.status-pill { padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: #e4f7ec; color: var(--green); }
+.status-pill.suspended { background: #fdecec; color: var(--red); }
+
+.balance-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 18px; margin-bottom: 26px; }
+.balance-card.main {
+  background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; border-radius: var(--radius);
+  padding: 24px; box-shadow: 0 10px 24px rgba(0,48,135,.22);
+  display: flex; flex-direction: column;
+}
+.balance-card.main .bc-sub, .balance-card.main small { color: #b9d3ef; }
+.balance-card.main .bc-amount { font-size: 34px; font-weight: 800; margin: 6px 0 2px; letter-spacing: -.5px; }
+.bc-label { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; opacity: .9; }
+.bc-split { display: flex; gap: 32px; margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.18); }
+.bc-split div { display: grid; gap: 2px; }
+.bc-split small { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; }
+.bc-split b { font-size: 16px; }
+.quick-card {
+  background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+  border: 1px solid var(--line); display: flex; flex-direction: column;
+}
+.quick-card .bc-label { color: var(--muted); }
+.bc-amount { font-size: 34px; font-weight: 800; margin: 6px 0 2px; }
+.bc-amount.small { font-size: 24px; color: var(--navy); }
+.bc-sub { font-size: 12.5px; color: var(--muted); }
+.progress { height: 8px; border-radius: 999px; background: #e9eef4; margin-top: auto; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sky), var(--blue)); border-radius: 999px; transition: width .4s; }
+.progress-fill.over { background: var(--red); }
+.quick-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; flex-wrap: wrap; }
+
+/* panels & layout */
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 20px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.panel-head h2 { margin: 0; }
+.panel-inner { margin-top: 18px; padding: 16px; background: #f7f9fc; border-radius: 10px; display: flex; flex-direction: column; gap: 4px; }
+.hold-amount { font-size: 20px; color: var(--navy); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.form { display: grid; gap: 14px; }
+.row-form { display: flex; gap: 10px; align-items: center; }
+.row-form input { flex: 1; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.divider { height: 1px; background: var(--line); margin: 18px 0; }
+.card-form { background: #f7f9fc; padding: 16px; border-radius: 10px; margin-top: 12px; }
+
+.badge { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.badge-green { background: #e4f7ec; color: var(--green); }
+.badge-amber { background: #fff4d6; color: #9a6b00; }
+.badge-red { background: #fdecec; color: var(--red); }
+.badge-grey { background: #eef1f4; color: var(--muted); }
+.badge-blue { background: #e8f1fb; color: var(--blue); }
+
+.share-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f2f7fd; border: 1px dashed #b9d0ea; padding: 14px 16px; border-radius: 10px; margin: 14px 0; }
+.share-email { font-weight: 700; color: var(--navy); word-break: break-all; }
+
+/* cards list */
+.saved-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; margin-bottom: 10px; }
+.saved-card .card-info { display: flex; align-items: center; gap: 12px; }
+.card-brand-tag { font-size: 11px; font-weight: 800; padding: 5px 8px; border-radius: 6px; background: #eef2f7; color: var(--navy); min-width: 54px; text-align: center; }
+.saved-card .num { font-weight: 700; letter-spacing: .5px; }
+.saved-card .exp { font-size: 12px; color: var(--muted); }
+
+/* tables */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.table th { text-align: left; padding: 10px 10px; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table td { padding: 11px 10px; border-bottom: 1px solid #f0f2f5; vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+.tx-icon { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+.tx-icon.in { background: #e4f7ec; color: var(--green); }
+.tx-icon.out { background: #fdecec; color: var(--red); }
+.tx-icon.neutral { background: #e8f1fb; color: var(--blue); }
+.tx-cell { display: flex; align-items: center; gap: 10px; }
+.tx-title { font-weight: 600; color: var(--ink); }
+.tx-sub { font-size: 12px; color: var(--muted); }
+.amount-in { color: var(--green); font-weight: 700; }
+.amount-out { color: var(--ink); font-weight: 700; }
+.amount-bold { font-weight: 700; }
+.empty { text-align: center; padding: 26px 10px; color: var(--muted); }
+.actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-xs { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+/* stats */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+.stat-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.stat-card .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); font-weight: 700; }
+.stat-card .value { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 5px; }
+.stat-card .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* modal */
+.modal { position: fixed; inset: 0; background: rgba(0, 24, 65, .45); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal-card { background: #fff; border-radius: 16px; padding: 24px; width: 100%; max-width: 430px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+/* toast */
+.toast {
+  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+  background: #0f2d5c; color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25); z-index: 200; max-width: 90vw; text-align: center;
+}
+.toast.error { background: var(--red); }
+.toast.success { background: #16794a; }
+
+/* responsive */
+@media (max-width: 980px) {
+  .balance-grid { grid-template-columns: 1fr 1fr; }
+  .balance-card.main { grid-column: span 2; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .auth-wrap { grid-template-columns: 1fr; }
+  .auth-brand { padding: 40px 28px; }
+  .auth-brand h1 { font-size: 28px; }
+  .auth-points { display: none; }
+  .auth-card { padding: 34px 24px; max-width: 560px; }
+}
+@media (max-width: 760px) {
+  .topbar-inner { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+  .nav { order: 3; flex-basis: 100%; overflow-x: auto; padding-bottom: 2px; }
+  .userbox { margin-left: auto; }
+  .container { padding: 20px 14px 60px; }
+  .two-col { grid-template-columns: 1fr; }
+  .balance-grid { grid-template-columns: 1fr; }
+  .balance-card.main { grid-column: auto; }
+  h1 { font-size: 22px; }
+  .user-chip { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- AUTH VIEW -->
+<div id="authView" class="auth-wrap">
+  <div class="auth-brand">
+    <div class="auth-logo">
+      <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
+        <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
+        <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
+      </svg>
+      <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+    </div>
+    <h1>The safer, easier way to send and receive money.</h1>
+    <p>Load funds with MPesa or bank cards, pay any PayPal account, and manage every transaction from one dashboard.</p>
+    <ul class="auth-points">
+      <li>✓ Instant transfers to any account</li>
+      <li>✓ MPesa &amp; debit/credit card top-ups</li>
+      <li>✓ Buyer protection &amp; easy refunds</li>
+    </ul>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-authtab="login">Log In</button>
+      <button class="auth-tab" data-authtab="register">Sign Up</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <h2>Log in to your account</h2>
+      <label>Email address
+        <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email">
+      </label>
+      <label>Password
+        <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+      <p class="hint">Admin: <b>admin@paypal.com</b> / <b>Admin@1234</b></p>
+    </form>
+
+    <form id="registerForm" class="auth-form hidden">
+      <h2>Create your PayPal account</h2>
+      <label>Full name
+        <input type="text" id="regName" placeholder="Jane Doe" required>
+      </label>
+      <label>Email address
+        <input type="email" id="regEmail" placeholder="you@example.com" required>
+      </label>
+      <label>Password
+        <input type="password" id="regPassword" placeholder="At least 6 characters" minlength="6" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      <p class="hint">By signing up you agree to our Terms of Service.</p>
+    </form>
+  </div>
+</div>
+
+<!-- APP VIEW -->
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo" id="homeLogo">
+        <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
+          <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
+          <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
+        </svg>
+        <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+      </div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-btn active" data-view="home">Home</button>
+        <button class="nav-btn" data-view="send">Send &amp; Request</button>
+        <button class="nav-btn" data-view="wallet">Wallet</button>
+        <button class="nav-btn" data-view="activity">Activity</button>
+        <button class="nav-btn admin-only hidden" data-view="admin">Admin Control</button>
+      </nav>
+      <div class="userbox">
+        <span id="userChip" class="user-chip"></span>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <div class="welcome-row">
+        <div>
+          <h1 id="welcomeName">Welcome back</h1>
+          <p class="muted" id="welcomeEmail"></p>
+        </div>
+        <div class="status-pill" id="statusPill">Active</div>
+      </div>
+
+      <div class="balance-grid">
+        <div class="balance-card main">
+          <span class="bc-label">PayPal balance</span>
+          <span class="bc-amount" id="balTotal">KES 0.00</span>
+          <span class="bc-sub">Total balance</span>
+          <div class="bc-split">
+            <div><small>Available</small><b id="balAvail">KES 0.00</b></div>
+            <div><small>On hold</small><b id="balHeld">KES 0.00</b></div>
+          </div>
+        </div>
+        <div class="quick-card">
+          <span class="bc-label">Daily spending</span>
+          <span class="bc-amount small" id="dailySpent">KES 0.00</span>
+          <span class="bc-sub">Limit: <b id="dailyLimit">KES 0.00</b></span>
+          <div class="progress"><div id="dailyProgress" class="progress-fill"></div></div>
+        </div>
+        <div class="quick-card">
+          <span class="bc-label">Per transaction</span>
+          <span class="bc-amount small" id="singleLimit">KES 0.00</span>
+          <span class="bc-sub">Maximum you can send at once</span>
+          <div class="quick-actions">
+            <button class="btn btn-yellow btn-sm" data-goto="send">Send money</button>
+            <button class="btn btn-ghost-dark btn-sm" data-goto="wallet">Add money</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Recent activity</h2><button class="link-btn" data-goto="activity">View all</button></div>
+        <div id="recentTx"></div>
+      </div>
+    </section>
+
+    <!-- SEND -->
+    <section id="view-send" class="view hidden">
+      <h1>Send &amp; Request Money</h1>
+      <div class="two-col">
+        <div class="panel">
+          <h2>Send money to a PayPal account</h2>
+          <form id="sendForm" class="form">
+            <label>Recipient email
+              <input type="email" id="sendEmail" placeholder="recipient@example.com" required>
+            </label>
+            <label>Amount (KES)
+              <input type="number" id="sendAmount" min="1" step="0.01" placeholder="0.00" required>
+            </label>
+            <label>Note (optional)
+              <input type="text" id="sendNote" maxlength="200" placeholder="Dinner, rent, invoice #...">
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Send Payment</button>
+            <p class="hint" id="sendLimitHint"></p>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Receive money</h2>
+          <p class="muted">Share your PayPal email so anyone can send you money instantly.</p>
+          <div class="share-box">
+            <span id="shareEmail" class="share-email"></span>
+            <button id="copyEmailBtn" class="btn btn-yellow btn-sm">Copy</button>
+          </div>
+          <p class="muted small">Or top up your own balance from the <b>Wallet</b> using MPesa or a bank card.</p>
+          <div class="panel-inner">
+            <span class="bc-label">Pending holds</span>
+            <b id="sendHeld" class="hold-amount">KES 0.00</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLET -->
+    <section id="view-wallet" class="view hidden">
+      <h1>Wallet</h1>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h2>MPesa</h2><span class="badge badge-green" id="mpesaStatus">Not linked</span></div>
+          <form id="mpesaLinkForm" class="form row-form">
+            <input type="tel" id="mpesaPhone" placeholder="2547XXXXXXXX">
+            <button type="submit" class="btn btn-primary btn-sm" id="mpesaLinkBtn">Link Number</button>
+          </form>
+          <div class="divider"></div>
+          <div class="form">
+            <label>Load money via MPesa (KES)
+              <input type="number" id="mpesaDepositAmount" min="1" step="0.01" placeholder="e.g. 1000">
+            </label>
+            <button id="mpesaDepositBtn" class="btn btn-yellow btn-block">Load from MPesa</button>
+            <label>Withdraw to MPesa (KES)
+              <input type="number" id="mpesaWithdrawAmount" min="1" step="0.01" placeholder="e.g. 500">
+            </label>
+            <button id="mpesaWithdrawBtn" class="btn btn-ghost-dark btn-block">Withdraw to MPesa</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Bank cards</h2><button id="toggleAddCard" class="btn btn-ghost btn-sm">+ Add card</button></div>
+          <div id="cardsList"></div>
+          <form id="addCardForm" class="form hidden card-form">
+            <label>Card number<input type="text" id="cardNumber" inputmode="numeric" placeholder="4111 1111 1111 1111" maxlength="23"></label>
+            <div class="row-2">
+              <label>Expiry (MM/YY)<input type="text" id="cardExp" placeholder="12/28" maxlength="5"></label>
+              <label>CVV<input type="password" id="cardCvv" inputmode="numeric" placeholder="123" maxlength="4"></label>
+            </div>
+            <label>Cardholder name<input type="text" id="cardHolder" placeholder="Name on card"></label>
+            <button type="submit" class="btn btn-primary btn-block">Save Card</button>
+          </form>
+          <div class="divider"></div>
+          <div class="form">
+            <label>Select card
+              <select id="cardSelect"></select>
+            </label>
+            <label>Load via card (KES)
+              <input type="number" id="cardDepositAmount" min="1" step="0.01" placeholder="e.g. 500">
+            </label>
+            <button id="cardDepositBtn" class="btn btn-yellow btn-block">Load from Card</button>
+            <label>Withdraw to card (KES)
+              <input type="number" id="cardWithdrawAmount" min="1" step="0.01" placeholder="e.g. 200">
+            </label>
+            <button id="cardWithdrawBtn" class="btn btn-ghost-dark btn-block">Withdraw to Card</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section id="view-activity" class="view hidden">
+      <h1>Activity</h1>
+      <div class="panel">
+        <div id="allTx"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view hidden">
+      <h1>Admin Control Panel</h1>
+      <div class="stats-grid" id="adminStats"></div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Accounts</h2></div>
+        <div class="table-wrap"><table class="table" id="adminUsersTable"></table></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Held funds</h2></div>
+        <div class="table-wrap"><table class="table" id="adminHoldsTable"></table></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>All transactions</h2></div>
+        <div class="table-wrap"><table class="table" id="adminTxTable"></table></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- HOLD MODAL -->
+<div id="holdModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Hold funds</h3>
+    <p class="muted" id="holdModalUser"></p>
+    <form id="holdForm" class="form">
+      <input type="hidden" id="holdUserId">
+      <label>Amount to hold (KES)<input type="number" id="holdAmount" min="1" step="0.01" required></label>
+      <label>Reason<input type="text" id="holdReason" value="Suspected fraud" maxlength="200"></label>
+      <div class="modal-actions">
+        <button type="button" id="holdCancel" class="btn btn-ghost-dark">Cancel</button>
+        <button type="submit" class="btn btn-primary">Place Hold</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- WITHDRAW HOLD MODAL -->
+<div id="withdrawHoldModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Withdraw held funds</h3>
+    <p class="muted" id="withdrawHoldInfo"></p>
+    <form id="withdrawHoldForm" class="form">
+      <input type="hidden" id="withdrawHoldId">
+      <label>Send to account email (leave blank to sweep to PayPal Treasury)
+        <input type="email" id="withdrawHoldEmail" placeholder="destination@example.com">
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="withdrawHoldCancel" class="btn btn-ghost-dark">Cancel</button>
+        <button type="submit" class="btn btn-primary">Withdraw</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- LIMITS MODAL -->
+<div id="limitsModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Increase account limits</h3>
+    <p class="muted" id="limitsModalUser"></p>
+    <form id="limitsForm" class="form">
+      <input type="hidden" id="limitsUserId">
+      <label>Per-transaction limit (KES, 0 = unlimited)
+        <input type="number" id="limitsSingle" min="0" step="1" required>
+      </label>
+      <label>Daily limit (KES, 0 = unlimited)
+        <input type="number" id="limitsDaily" min="0" step="1" required>
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="limitsCancel" class="btn btn-ghost-dark">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Limits</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* Standalone local engine: powers the single-file index.html (no server needed) */
+(function () {
+  const KEY = 'paypal_app_v1';
+  function nowSql() { return new Date().toISOString().slice(0, 19).replace('T', ' '); }
+  function newRef() {
+    let s = ''; const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    for (let i = 0; i < 8; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return 'PP-' + s;
+  }
+  function hashPw(pw) {
+    let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+    pw = String(pw);
+    for (let i = 0; i < pw.length; i++) {
+      const c = pw.charCodeAt(i);
+      h1 ^= c; h1 = Math.imul(h1, 0x01000193) >>> 0;
+      h2 = (Math.imul(h2 ^ c, 0x85ebca6b) + i) >>> 0;
+    }
+    return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  }
+  function load() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+    if (!s || !s.users) s = { users: [], cards: [], txs: [], holds: [], session: null, seq: { user: 0, tx: 0, hold: 0, card: 0 } };
+    if (!s.users.some((u) => u.email === 'admin@paypal.com')) {
+      s.users.push({
+        id: ++s.seq.user, name: 'PayPal Admin', email: 'admin@paypal.com', passHash: hashPw('Admin@1234'),
+        is_admin: true, balance_cents: 100000000, held_cents: 0, single_limit_cents: 5000000,
+        daily_limit_cents: 20000000, status: 'active', mpesa_phone: null, created_at: nowSql()
+      });
+    }
+    return s;
+  }
+  let state = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function cu() { return state.session ? state.users.find((u) => u.id === state.session) || null : null; }
+  function pub(u) {
+    return {
+      id: u.id, name: u.name, email: u.email, is_admin: !!u.is_admin,
+      balance_cents: u.balance_cents, held_cents: u.held_cents, total_cents: u.balance_cents + u.held_cents,
+      single_limit_cents: u.single_limit_cents, daily_limit_cents: u.daily_limit_cents,
+      status: u.status, mpesa_phone: u.mpesa_phone, created_at: u.created_at
+    };
+  }
+  function findEmail(email) { const e = String(email || '').trim().toLowerCase(); return state.users.find((u) => u.email.toLowerCase() === e); }
+  function fail(status, msg) { const e = new Error(msg); e.status = status; throw e; }
+  function parseAmount(v) { const n = Number(v); if (!isFinite(n) || n <= 0) return null; const c = Math.round(n * 100); return c >= 1 && c <= 100000000000 ? c : null; }
+  function money(c) { return 'KES ' + (c / 100).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function maskPhone(p) { const d = String(p || '').replace(/\D/g, ''); return d.length >= 4 ? '***' + d.slice(-4) : ''; }
+  function cardBrand(num) {
+    const n = num.replace(/\D/g, '');
+    if (/^4/.test(n)) return 'Visa';
+    if (/^5[1-5]/.test(n)) return 'Mastercard';
+    if (/^3[47]/.test(n)) return 'Amex';
+    if (/^6/.test(n)) return 'Discover';
+    return 'Card';
+  }
+  function addTx(o) {
+    const t = {
+      id: ++state.seq.tx, ref: newRef(), type: o.type, from_user: o.from == null ? null : o.from,
+      to_user: o.to == null ? null : o.to, amount_cents: o.amount, status: o.status || 'completed',
+      note: o.note || '', meta: o.meta || null, created_at: nowSql()
+    };
+    state.txs.push(t);
+    return t;
+  }
+  function addBal(u, c) { u.balance_cents += c; }
+  function dailySpent(u) {
+    const today = nowSql().slice(0, 10);
+    return state.txs.filter((t) => t.from_user === u.id && ['send', 'withdraw_mpesa', 'withdraw_card'].includes(t.type) &&
+      t.status === 'completed' && t.created_at.slice(0, 10) === today).reduce((s, t) => s + t.amount_cents, 0);
+  }
+  function txView(t) {
+    const f = t.from_user != null ? state.users.find((u) => u.id === t.from_user) : null;
+    const to = t.to_user != null ? state.users.find((u) => u.id === t.to_user) : null;
+    return Object.assign({}, t, {
+      from_email: f ? f.email : null, from_name: f ? f.name : null,
+      to_email: to ? to.email : null, to_name: to ? to.name : null
+    });
+  }
+  function userTx(u) { return state.txs.filter((t) => t.from_user === u.id || t.to_user === u.id).sort((a, b) => b.id - a.id).slice(0, 200).map(txView); }
+  function allTx() { return state.txs.slice().sort((a, b) => b.id - a.id).slice(0, 300).map(txView); }
+
+  function handle(method, path, body) {
+    const u = cu();
+    const need = () => { if (!u) fail(401, 'Please log in'); return u; };
+    const admin = () => { const x = need(); if (!x.is_admin) fail(403, 'Admin access required'); return x; };
+    let m;
+
+    if (method === 'POST' && path === '/api/register') {
+      const name = String(body.name || '').trim();
+      const email = String(body.email || '').trim().toLowerCase();
+      const password = String(body.password || '');
+      if (!name || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail(400, 'Enter a valid name and email');
+      if (password.length < 6) fail(400, 'Password must be at least 6 characters');
+      if (findEmail(email)) fail(409, 'An account with this email already exists');
+      const nu = {
+        id: ++state.seq.user, name, email, passHash: hashPw(password), is_admin: false,
+        balance_cents: 0, held_cents: 0, single_limit_cents: 5000000, daily_limit_cents: 20000000,
+        status: 'active', mpesa_phone: null, created_at: nowSql()
+      };
+      state.users.push(nu);
+      state.session = nu.id;
+      return { user: pub(nu) };
+    }
+    if (method === 'POST' && path === '/api/login') {
+      const email = String(body.email || '').trim().toLowerCase();
+      const x = findEmail(email);
+      if (!x || x.passHash !== hashPw(String(body.password || ''))) fail(401, 'Incorrect email or password');
+      if (x.status === 'suspended') fail(403, 'Your account is suspended. Contact support.');
+      state.session = x.id;
+      return { user: pub(x) };
+    }
+    if (method === 'POST' && path === '/api/logout') { state.session = null; return { ok: true }; }
+
+    if (method === 'GET' && path === '/api/me') {
+      const x = need();
+      const cards = state.cards.filter((c) => c.userId === x.id).slice().reverse().map((c) => ({ id: c.id, brand: c.brand, last4: c.last4, exp: c.exp, holder: c.holder }));
+      return { user: pub(x), cards, daily_spent_cents: dailySpent(x), transactions: userTx(x).slice(0, 50) };
+    }
+    if (method === 'GET' && path === '/api/transactions') { const x = need(); return { transactions: userTx(x) }; }
+
+    if (method === 'POST' && path === '/api/send') {
+      const x = need();
+      const amount = parseAmount(body.amount);
+      if (!amount) fail(400, 'Enter a valid amount');
+      const toEmail = String(body.email || '').trim().toLowerCase();
+      if (!toEmail) fail(400, 'Enter recipient email');
+      const to = findEmail(toEmail);
+      if (!to) fail(404, 'No PayPal account found for that email');
+      if (to.id === x.id) fail(400, 'You cannot send money to yourself');
+      if (to.status === 'suspended') fail(400, 'Recipient account is suspended');
+      if (x.single_limit_cents > 0 && amount > x.single_limit_cents) fail(400, `Amount exceeds your single transaction limit of ${money(x.single_limit_cents)}`);
+      if (x.daily_limit_cents > 0 && dailySpent(x) + amount > x.daily_limit_cents) fail(400, `This exceeds your daily limit of ${money(x.daily_limit_cents)}`);
+      if (x.balance_cents < amount) fail(400, 'Insufficient available balance');
+      addBal(x, -amount); addBal(to, amount);
+      return { transaction: addTx({ type: 'send', from: x.id, to: to.id, amount, note: String(body.note || '').slice(0, 200) }), user: pub(x) };
+    }
+
+    if (method === 'POST' && path === '/api/mpesa/link') {
+      const x = need();
+      const phone = String(body.phone || '').trim();
+      const digits = phone.replace(/\D/g, '');
+      if (digits.length < 9 || digits.length > 15) fail(400, 'Enter a valid mobile number (e.g. 2547XXXXXXXX)');
+      x.mpesa_phone = phone;
+      return { user: pub(x) };
+    }
+    if (method === 'POST' && path === '/api/mpesa/deposit') {
+      const x = need();
+      if (!x.mpesa_phone) fail(400, 'Link your MPesa number first');
+      const amount = parseAmount(body.amount);
+      if (!amount) fail(400, 'Enter a valid amount');
+      addBal(x, amount);
+      return { transaction: addTx({ type: 'deposit_mpesa', to: x.id, amount, note: `Loaded via MPesa ${maskPhone(x.mpesa_phone)}` }), user: pub(x) };
+    }
+    if (method === 'POST' && path === '/api/mpesa/withdraw') {
+      const x = need();
+      if (!x.mpesa_phone) fail(400, 'Link your MPesa number first');
+      const amount = parseAmount(body.amount);
+      if (!amount) fail(400, 'Enter a valid amount');
+      if (x.balance_cents < amount) fail(400, 'Insufficient available balance');
+      if (x.single_limit_cents > 0 && amount > x.single_limit_cents) fail(400, `Exceeds single transaction limit of ${money(x.single_limit_cents)}`);
+      if (x.daily_limit_cents > 0 && dailySpent(x) + amount > x.daily_limit_cents) fail(400, `Exceeds daily limit of ${money(x.daily_limit_cents)}`);
+      addBal(x, -amount);
+      return { transaction: addTx({ type: 'withdraw_mpesa', from: x.id, amount, note: `Withdrawn to MPesa ${maskPhone(x.mpesa_phone)}` }), user: pub(x) };
+    }
+
+    if (method === 'POST' && path === '/api/cards') {
+      const x = need();
+      const number = String(body.number || '').replace(/\s+/g, '');
+      const exp = String(body.exp || '').trim();
+      const holder = String(body.holder || x.name).trim();
+      if (!/^\d{12,19}$/.test(number) || !/^\d{2}\/\d{2}$/.test(exp)) fail(400, 'Enter a valid card number and expiry (MM/YY)');
+      const c = { id: ++state.seq.card, userId: x.id, brand: cardBrand(number), last4: number.slice(-4), exp, holder };
+      state.cards.push(c);
+      return { card: { id: c.id, brand: c.brand, last4: c.last4, exp: c.exp, holder: c.holder } };
+    }
+    if (method === 'DELETE' && (m = path.match(/^\/api\/cards\/(\d+)$/))) {
+      const x = need();
+      const idx = state.cards.findIndex((c) => c.id === Number(m[1]) && c.userId === x.id);
+      if (idx < 0) fail(404, 'Card not found');
+      state.cards.splice(idx, 1);
+      return { ok: true };
+    }
+    if (method === 'POST' && path === '/api/cards/deposit') {
+      const x = need();
+      const c = state.cards.find((cc) => cc.id === Number(body.card_id) && cc.userId === x.id);
+      if (!c) fail(404, 'Card not found');
+      const amount = parseAmount(body.amount);
+      if (!amount) fail(400, 'Enter a valid amount');
+      addBal(x, amount);
+      return { transaction: addTx({ type: 'deposit_card', to: x.id, amount, note: `Loaded via ${c.brand} •••• ${c.last4}` }), user: pub(x) };
+    }
+    if (method === 'POST' && path === '/api/cards/withdraw') {
+      const x = need();
+      const c = state.cards.find((cc) => cc.id === Number(body.card_id) && cc.userId === x.id);
+      if (!c) fail(404, 'Card not found');
+      const amount = parseAmount(body.amount);
+      if (!amount) fail(400, 'Enter a valid amount');
+      if (x.balance_cents < amount) fail(400, 'Insufficient available balance');
+      if (x.single_limit_cents > 0 && amount > x.single_limit_cents) fail(400, `Exceeds single transaction limit of ${money(x.single_limit_cents)}`);
+      if (x.daily_limit_cents > 0 && dailySpent(x) + amount > x.daily_limit_cents) fail(400, `Exceeds daily limit of ${money(x.daily_limit_cents)}`);
+      addBal(x, -amount);
+      return { transaction: addTx({ type: 'withdraw_card', from: x.id, amount, note: `Withdrawn to ${c.brand} •••• ${c.last4}` }), user: pub(x) };
+    }
+
+    if (method === 'POST' && path === '/api/refund') {
+      const x = need();
+      const t = state.txs.find((tt) => tt.id === Number(body.tx_id));
+      if (!t) fail(404, 'Transaction not found');
+      if (t.type !== 'send') fail(400, 'Only sent payments can be refunded here');
+      if (t.status !== 'completed') fail(400, 'Transaction is not refundable');
+      if (!x.is_admin && t.from_user !== x.id) fail(403, 'Not allowed');
+      const rec = state.users.find((uu) => uu.id === t.to_user);
+      if (!rec || rec.balance_cents < t.amount_cents) fail(400, 'Recipient has insufficient available balance to refund');
+      addBal(rec, -t.amount_cents); addBal(state.users.find((uu) => uu.id === t.from_user), t.amount_cents);
+      t.status = 'refunded';
+      return { transaction: addTx({ type: 'refund_send', from: t.to_user, to: t.from_user, amount: t.amount_cents, note: `Refund of ${t.ref}`, meta: { original: t.id } }), user: pub(x) };
+    }
+
+    if (method === 'GET' && path === '/api/admin/users') {
+      admin();
+      return { users: state.users.slice().sort((a, b) => b.id - a.id).map((x) => Object.assign({}, pub(x))) };
+    }
+    if (method === 'POST' && (m = path.match(/^\/api\/admin\/users\/(\d+)\/limits$/))) {
+      admin();
+      const target = state.users.find((x) => x.id === Number(m[1]));
+      if (!target) fail(404, 'User not found');
+      const single = Math.round(Number(body.single_limit) * 100);
+      const daily = Math.round(Number(body.daily_limit) * 100);
+      if (!isFinite(single) || single < 0 || !isFinite(daily) || daily < 0) fail(400, 'Enter valid limit amounts');
+      target.single_limit_cents = single; target.daily_limit_cents = daily;
+      return { user: pub(target) };
+    }
+    if (method === 'POST' && (m = path.match(/^\/api\/admin\/users\/(\d+)\/status$/))) {
+      admin();
+      const target = state.users.find((x) => x.id === Number(m[1]));
+      if (!target) fail(404, 'User not found');
+      target.status = body.status === 'suspended' ? 'suspended' : 'active';
+      return { user: pub(target) };
+    }
+    if (method === 'POST' && (m = path.match(/^\/api\/admin\/users\/(\d+)\/hold$/))) {
+      admin();
+      const target = state.users.find((x) => x.id === Number(m[1]));
+      if (!target) fail(404, 'User not found');
+      const amount = parseAmount(body.amount);
+      if (!amount) fail(400, 'Enter a valid hold amount');
+      if (target.balance_cents < amount) fail(400, 'User has insufficient available balance to hold that amount');
+      target.balance_cents -= amount; target.held_cents += amount;
+      const hold = { id: ++state.seq.hold, user_id: target.id, amount_cents: amount, reason: String(body.reason || 'Suspected fraud').slice(0, 200), status: 'held', destination: null, created_at: nowSql(), resolved_at: null };
+      state.holds.push(hold);
+      addTx({ type: 'hold', from: target.id, amount, note: `Funds held: ${hold.reason.slice(0, 120)}`, meta: { hold_id: hold.id } });
+      return { hold, user: pub(target) };
+    }
+    if (method === 'GET' && path === '/api/admin/holds') {
+      admin();
+      return { holds: state.holds.slice().sort((a, b) => b.id - a.id).map((h) => { const usr = state.users.find((x) => x.id === h.user_id); return Object.assign({}, h, { user_email: usr ? usr.email : '', user_name: usr ? usr.name : '' }); }) };
+    }
+    if (method === 'POST' && (m = path.match(/^\/api\/admin\/holds\/(\d+)\/release$/))) {
+      admin();
+      const h = state.holds.find((x) => x.id === Number(m[1]));
+      if (!h) fail(404, 'Hold not found');
+      if (h.status !== 'held') fail(400, 'Hold already resolved');
+      const usr = state.users.find((x) => x.id === h.user_id);
+      usr.held_cents -= h.amount_cents; usr.balance_cents += h.amount_cents;
+      h.status = 'released'; h.resolved_at = nowSql();
+      addTx({ type: 'hold_release', to: h.user_id, amount: h.amount_cents, note: `Hold #${h.id} released`, meta: { hold_id: h.id } });
+      return { hold: h };
+    }
+    if (method === 'POST' && (m = path.match(/^\/api\/admin\/holds\/(\d+)\/withdraw$/))) {
+      admin();
+      const h = state.holds.find((x) => x.id === Number(m[1]));
+      if (!h) fail(404, 'Hold not found');
+      if (h.status !== 'held') fail(400, 'Hold already resolved');
+      const destEmail = String(body.email || '').trim().toLowerCase();
+      let dest = null;
+      if (destEmail) { dest = findEmail(destEmail); if (!dest) fail(404, 'Destination account not found'); }
+      const usr = state.users.find((x) => x.id === h.user_id);
+      usr.held_cents -= h.amount_cents;
+      if (dest) addBal(dest, h.amount_cents);
+      h.status = 'withdrawn'; h.destination = dest ? dest.email : 'PayPal Treasury'; h.resolved_at = nowSql();
+      addTx({ type: 'hold_withdraw', from: h.user_id, to: dest ? dest.id : null, amount: h.amount_cents, note: dest ? `Hold #${h.id} withdrawn to ${dest.email}` : `Hold #${h.id} withdrawn to PayPal Treasury`, meta: { hold_id: h.id } });
+      return { hold: h };
+    }
+    if (method === 'POST' && path === '/api/admin/refund') {
+      admin();
+      const t = state.txs.find((tt) => tt.id === Number(body.tx_id));
+      if (!t) fail(404, 'Transaction not found');
+      if (t.status !== 'completed') fail(400, 'Transaction is not refundable');
+      if (!['send', 'deposit_mpesa', 'deposit_card', 'withdraw_mpesa', 'withdraw_card'].includes(t.type)) fail(400, 'This transaction type cannot be refunded');
+      let tx;
+      if (t.type === 'send') {
+        const rec = state.users.find((x) => x.id === t.to_user);
+        if (!rec || rec.balance_cents < t.amount_cents) fail(400, 'Recipient has insufficient available balance to refund');
+        addBal(rec, -t.amount_cents); addBal(state.users.find((x) => x.id === t.from_user), t.amount_cents);
+        tx = addTx({ type: 'refund_send', from: t.to_user, to: t.from_user, amount: t.amount_cents, note: `Refund of ${t.ref}`, meta: { original: t.id } });
+      } else if (t.type.indexOf('deposit') === 0) {
+        const target = state.users.find((x) => x.id === t.to_user);
+        if (!target || target.balance_cents < t.amount_cents) fail(400, 'User has insufficient available balance to refund');
+        addBal(target, -t.amount_cents);
+        tx = addTx({ type: 'refund_deposit', from: t.to_user, amount: t.amount_cents, note: `Refund of ${t.ref}`, meta: { original: t.id } });
+      } else {
+        addBal(state.users.find((x) => x.id === t.from_user), t.amount_cents);
+        tx = addTx({ type: 'refund_withdraw', to: t.from_user, amount: t.amount_cents, note: `Reversal of ${t.ref}`, meta: { original: t.id } });
+      }
+      t.status = 'refunded';
+      return { transaction: tx };
+    }
+    if (method === 'POST' && (m = path.match(/^\/api\/admin\/users\/(\d+)\/credit$/))) {
+      admin();
+      const target = state.users.find((x) => x.id === Number(m[1]));
+      if (!target) fail(404, 'User not found');
+      const amount = parseAmount(body.amount);
+      if (!amount) fail(400, 'Enter a valid amount');
+      const sign = body.mode === 'debit' ? -1 : 1;
+      if (sign === -1 && target.balance_cents < amount) fail(400, 'User has insufficient available balance');
+      addBal(target, sign * amount);
+      const tx = addTx({
+        type: sign > 0 ? 'admin_credit' : 'admin_debit',
+        from: sign > 0 ? u.id : target.id, to: sign > 0 ? target.id : u.id,
+        amount, note: String(body.note || 'Admin adjustment').slice(0, 200)
+      });
+      return { transaction: tx, user: pub(target) };
+    }
+    if (method === 'GET' && path === '/api/admin/transactions') { admin(); return { transactions: allTx() }; }
+    if (method === 'GET' && path === '/api/admin/stats') {
+      admin();
+      const balances = state.users.reduce((s, x) => s + x.balance_cents, 0);
+      const held = state.users.reduce((s, x) => s + x.held_cents, 0);
+      const openHolds = state.holds.filter((h) => h.status === 'held').length;
+      const volume = state.txs.filter((t) => ['send', 'deposit_mpesa', 'deposit_card'].includes(t.type) && ['completed', 'refunded'].includes(t.status)).reduce((s, t) => s + t.amount_cents, 0);
+      return { users: state.users.length, balances_cents: balances, held_cents: held, open_holds: openHolds, volume_cents: volume };
+    }
+    fail(404, 'Not found');
+  }
+
+  const origFetch = window.fetch ? window.fetch.bind(window) : null;
+  window.fetch = function (url, opts) {
+    if (typeof url === 'string' && url.indexOf('/api/') === 0) {
+      const method = ((opts && opts.method) || 'GET').toUpperCase();
+      let body = {};
+      try { body = opts && opts.body ? JSON.parse(opts.body) : {}; } catch (e) { body = {}; }
+      return Promise.resolve().then(() => {
+        try {
+          const data = handle(method, url, body);
+          save();
+          const status = method === 'POST' && url === '/api/register' ? 201 : 200;
+          return { ok: true, status, json: async () => data };
+        } catch (e) {
+          const status = e.status || 400;
+          return { ok: false, status, json: async () => ({ error: e.message }) };
+        }
+      });
+    }
+    return origFetch ? origFetch(url, opts) : Promise.reject(new Error('Offline'));
+  };
+})();
+
+</script>
+<script>
+/* PayPal-style app — frontend logic */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const state = {
+  user: null,
+  cards: [],
+  transactions: [],
+  dailySpentCents: 0,
+  view: 'home',
+  admin: { users: [], holds: [], transactions: [], stats: null }
+};
+
+/* ---------- formatting ---------- */
+function money(cents) {
+  return 'KES ' + (Number(cents || 0) / 100).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmtDate(sqlDate) {
+  if (!sqlDate) return '';
+  const d = new Date(sqlDate.replace(' ', 'T') + 'Z');
+  if (isNaN(d)) return sqlDate;
+  return d.toLocaleString('en-KE', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+function toast(msg, type = 'info') {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+/* ---------- api ---------- */
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    method: opts.method || 'GET',
+    headers: opts.body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+    body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+    credentials: 'same-origin'
+  });
+  let data = {};
+  try { data = await res.json(); } catch { /* ignore */ }
+  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  return data;
+}
+
+/* ---------- auth ---------- */
+function showAuth() {
+  state.user = null;
+  $('#authView').classList.remove('hidden');
+  $('#appView').classList.add('hidden');
+}
+function showApp() {
+  $('#authView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+}
+
+async function init() {
+  bindAuth();
+  bindNav();
+  bindHome();
+  bindSend();
+  bindWallet();
+  bindAdmin();
+  try {
+    const data = await api('/api/me');
+    applyMe(data);
+    showApp();
+    switchView('home');
+  } catch {
+    showAuth();
+  }
+}
+
+function applyMe(data) {
+  state.user = data.user;
+  state.cards = data.cards || [];
+  state.transactions = data.transactions || [];
+  state.dailySpentCents = data.daily_spent_cents || 0;
+}
+
+async function refreshMe() {
+  const data = await api('/api/me');
+  applyMe(data);
+  renderAll();
+  return data;
+}
+
+function bindAuth() {
+  $$('.auth-tab').forEach((btn) => btn.addEventListener('click', () => {
+    $$('.auth-tab').forEach((b) => b.classList.toggle('active', b === btn));
+    const tab = btn.dataset.authtab;
+    $('#loginForm').classList.toggle('hidden', tab !== 'login');
+    $('#registerForm').classList.toggle('hidden', tab !== 'register');
+  }));
+
+  $('#loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api('/api/login', { method: 'POST', body: { email: $('#loginEmail').value, password: $('#loginPassword').value } });
+      await refreshMe();
+      showApp();
+      switchView('home');
+      toast('Welcome back, ' + state.user.name.split(' ')[0] + '!', 'success');
+      $('#loginPassword').value = '';
+    } catch (err) { toast(err.message, 'error'); }
+  });
+
+  $('#registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api('/api/register', { method: 'POST', body: { name: $('#regName').value, email: $('#regEmail').value, password: $('#regPassword').value } });
+      await refreshMe();
+      showApp();
+      switchView('home');
+      toast('Account created successfully', 'success');
+      $('#registerForm').reset();
+    } catch (err) { toast(err.message, 'error'); }
+  });
+
+  $('#logoutBtn').addEventListener('click', async () => {
+    try { await api('/api/logout', { method: 'POST', body: {} }); } catch { /* ignore */ }
+    $('#loginForm').reset();
+    showAuth();
+  });
+}
+
+/* ---------- navigation ---------- */
+function bindNav() {
+  $('#mainNav').addEventListener('click', (e) => {
+    const btn = e.target.closest('.nav-btn');
+    if (btn) switchView(btn.dataset.view);
+  });
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-goto]');
+    if (g) switchView(g.dataset.goto);
+  });
+  $('#homeLogo').addEventListener('click', () => switchView('home'));
+}
+
+function switchView(view) {
+  state.view = view;
+  $$('.view').forEach((v) => v.classList.toggle('hidden', v.id !== 'view-' + view));
+  $$('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  if (view === 'admin') loadAdmin();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- renderers ---------- */
+function renderAll() {
+  if (!state.user) return;
+  renderHeader();
+  renderHome();
+  renderWallet();
+  renderActivity();
+  if (state.view === 'admin') renderAdmin();
+}
+
+function renderHeader() {
+  const u = state.user;
+  $('#userChip').textContent = u.name;
+  $$('.admin-only').forEach((el) => el.classList.toggle('hidden', !u.is_admin));
+}
+
+function renderHome() {
+  const u = state.user;
+  $('#welcomeName').textContent = 'Welcome back, ' + u.name.split(' ')[0];
+  $('#welcomeEmail').textContent = u.email;
+  const pill = $('#statusPill');
+  pill.textContent = u.status === 'suspended' ? 'Suspended' : 'Account active';
+  pill.className = 'status-pill' + (u.status === 'suspended' ? ' suspended' : '');
+
+  $('#balTotal').textContent = money(u.total_cents);
+  $('#balAvail').textContent = money(u.balance_cents);
+  $('#balHeld').textContent = money(u.held_cents);
+  $('#dailySpent').textContent = money(state.dailySpentCents);
+  $('#dailyLimit').textContent = u.daily_limit_cents > 0 ? money(u.daily_limit_cents) : 'Unlimited';
+  $('#singleLimit').textContent = u.single_limit_cents > 0 ? money(u.single_limit_cents) : 'Unlimited';
+  const pct = u.daily_limit_cents > 0 ? Math.min(100, (state.dailySpentCents / u.daily_limit_cents) * 100) : 0;
+  const bar = $('#dailyProgress');
+  bar.style.width = pct + '%';
+  bar.classList.toggle('over', u.daily_limit_cents > 0 && state.dailySpentCents > u.daily_limit_cents);
+
+  $('#shareEmail').textContent = u.email;
+  $('#sendHeld').textContent = money(u.held_cents);
+  $('#sendLimitHint').textContent = `Your limits: ${u.single_limit_cents > 0 ? money(u.single_limit_cents) : 'Unlimited'} per transaction, ${u.daily_limit_cents > 0 ? money(u.daily_limit_cents) : 'Unlimited'} per day.`;
+
+  $('#recentTx').innerHTML = txTable(state.transactions.slice(0, 6), { perspectiveId: u.id, compact: true });
+}
+
+function txMeta(t, perspectiveId) {
+  const out = { title: '', sub: '', sign: 'neutral', amountClass: '', icon: '↔' };
+  const isOut = t.from_user === perspectiveId;
+  const isIn = t.to_user === perspectiveId;
+  switch (t.type) {
+    case 'send':
+      out.title = isOut ? `To ${t.to_email || 'user'}` : `From ${t.from_email || 'user'}`;
+      out.sub = t.note || 'PayPal payment';
+      out.sign = isOut ? 'out' : 'in';
+      out.icon = isOut ? '↑' : '↓';
+      break;
+    case 'deposit_mpesa':
+      out.title = 'Loaded via MPesa'; out.sub = t.note || 'MPesa top-up'; out.sign = 'in'; out.icon = '↓'; break;
+    case 'deposit_card':
+      out.title = 'Loaded via card'; out.sub = t.note || 'Card top-up'; out.sign = 'in'; out.icon = '↓'; break;
+    case 'withdraw_mpesa':
+      out.title = 'Withdrawn to MPesa'; out.sub = t.note || ''; out.sign = 'out'; out.icon = '↑'; break;
+    case 'withdraw_card':
+      out.title = 'Withdrawn to card'; out.sub = t.note || ''; out.sign = 'out'; out.icon = '↑'; break;
+    case 'refund_send':
+      out.title = isIn ? `Refund from ${t.from_email || 'user'}` : `Refund issued to ${t.to_email || 'user'}`;
+      out.sub = t.note || 'Payment refund'; out.sign = isIn ? 'in' : 'out'; out.icon = '↩'; break;
+    case 'refund_deposit':
+      out.title = 'Deposit refunded'; out.sub = t.note || ''; out.sign = 'out'; out.icon = '↩'; break;
+    case 'refund_withdraw':
+      out.title = 'Withdrawal reversed'; out.sub = t.note || ''; out.sign = 'in'; out.icon = '↩'; break;
+    case 'hold':
+      out.title = 'Funds on hold'; out.sub = t.note || 'Held for review'; out.sign = 'neutral'; out.icon = '⏸'; break;
+    case 'hold_release':
+      out.title = 'Hold released'; out.sub = t.note || ''; out.sign = 'in'; out.icon = '✓'; break;
+    case 'hold_withdraw':
+      out.title = 'Held funds withdrawn'; out.sub = t.note || ''; out.sign = isIn ? 'in' : 'out'; out.icon = '⤴'; break;
+    case 'admin_credit':
+      out.title = 'Admin credit'; out.sub = t.note || ''; out.sign = 'in'; out.icon = '↓'; break;
+    case 'admin_debit':
+      out.title = 'Admin debit'; out.sub = t.note || ''; out.sign = 'out'; out.icon = '↑'; break;
+    default:
+      out.title = t.type; out.sub = t.note || ''; out.icon = '•';
+  }
+  return out;
+}
+
+function statusBadge(status) {
+  const map = {
+    completed: ['badge-green', 'Completed'],
+    held: ['badge-amber', 'Held'],
+    refunded: ['badge-grey', 'Refunded'],
+    failed: ['badge-red', 'Failed']
+  };
+  const [cls, label] = map[status] || ['badge-grey', status];
+  return `<span class="badge ${cls}">${esc(label)}</span>`;
+}
+
+function txTable(list, opts = {}) {
+  if (!list || !list.length) return '<div class="empty">No transactions yet.</div>';
+  const pid = opts.perspectiveId;
+  const rows = list.map((t) => {
+    const m = txMeta(t, pid);
+    const amtClass = m.sign === 'in' ? 'amount-in' : m.sign === 'out' ? 'amount-out' : '';
+    const sign = m.sign === 'in' ? '+' : m.sign === 'out' ? '-' : '';
+    const actions = [];
+    if (!opts.compact && opts.allowRefund && t.type === 'send' && t.status === 'completed' && t.from_user === pid) {
+      actions.push(`<button class="btn btn-ghost btn-xs" data-refund="${t.id}">Refund</button>`);
+    }
+    return `<tr>
+      <td><div class="tx-cell">
+        <span class="tx-icon ${m.sign}">${m.icon}</span>
+        <div><div class="tx-title">${esc(m.title)}</div><div class="tx-sub">${esc(m.sub)} · ${esc(t.ref)}</div></div>
+      </div></td>
+      <td class="${amtClass}">${sign}${money(t.amount_cents)}</td>
+      <td>${statusBadge(t.status)}</td>
+      <td class="tx-sub">${esc(fmtDate(t.created_at))}</td>
+      ${actions.length ? `<td>${actions.join('')}</td>` : ''}
+    </tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table class="table">
+    <thead><tr><th>Transaction</th><th>Amount</th><th>Status</th><th>Date</th>${opts.allowRefund ? '<th></th>' : ''}</tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- send ---------- */
+function bindSend() {
+  $('#sendForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api('/api/send', { method: 'POST', body: { email: $('#sendEmail').value, amount: $('#sendAmount').value, note: $('#sendNote').value } });
+      $('#sendForm').reset();
+      await refreshMe();
+      toast('Payment sent successfully', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+  $('#copyEmailBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(state.user.email); toast('Email copied', 'success'); }
+    catch { toast(state.user.email); }
+  });
+}
+
+/* ---------- wallet ---------- */
+function bindWallet() {
+  $('#mpesaLinkForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api('/api/mpesa/link', { method: 'POST', body: { phone: $('#mpesaPhone').value } });
+      await refreshMe();
+      toast('MPesa number linked', 'success');
+      $('#mpesaLinkForm').reset();
+    } catch (err) { toast(err.message, 'error'); }
+  });
+  $('#mpesaDepositBtn').addEventListener('click', async () => {
+    try {
+      await api('/api/mpesa/deposit', { method: 'POST', body: { amount: $('#mpesaDepositAmount').value } });
+      $('#mpesaDepositAmount').value = '';
+      await refreshMe();
+      toast('Money loaded from MPesa', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+  $('#mpesaWithdrawBtn').addEventListener('click', async () => {
+    try {
+      await api('/api/mpesa/withdraw', { method: 'POST', body: { amount: $('#mpesaWithdrawAmount').value } });
+      $('#mpesaWithdrawAmount').value = '';
+      await refreshMe();
+      toast('Withdrawal to MPesa sent', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+
+  $('#toggleAddCard').addEventListener('click', () => $('#addCardForm').classList.toggle('hidden'));
+  $('#cardNumber').addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 19).replace(/(.{4})/g, '$1 ').trim();
+  });
+  $('#cardExp').addEventListener('input', (e) => {
+    let v = e.target.value.replace(/\D/g, '').slice(0, 4);
+    if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+    e.target.value = v;
+  });
+  $('#addCardForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api('/api/cards', { method: 'POST', body: { number: $('#cardNumber').value, exp: $('#cardExp').value, holder: $('#cardHolder').value } });
+      $('#addCardForm').reset();
+      $('#addCardForm').classList.add('hidden');
+      await refreshMe();
+      toast('Card added', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+  $('#cardDepositBtn').addEventListener('click', async () => {
+    try {
+      await api('/api/cards/deposit', { method: 'POST', body: { card_id: $('#cardSelect').value, amount: $('#cardDepositAmount').value } });
+      $('#cardDepositAmount').value = '';
+      await refreshMe();
+      toast('Money loaded from card', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+  $('#cardWithdrawBtn').addEventListener('click', async () => {
+    try {
+      await api('/api/cards/withdraw', { method: 'POST', body: { card_id: $('#cardSelect').value, amount: $('#cardWithdrawAmount').value } });
+      $('#cardWithdrawAmount').value = '';
+      await refreshMe();
+      toast('Withdrawal to card sent', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+  $('#cardsList').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-remove-card]');
+    if (!btn) return;
+    try {
+      await api('/api/cards/' + btn.dataset.removeCard, { method: 'DELETE' });
+      await refreshMe();
+      toast('Card removed');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+}
+
+function renderWallet() {
+  const u = state.user;
+  if (!u) return;
+  const linked = !!u.mpesa_phone;
+  const badge = $('#mpesaStatus');
+  badge.textContent = linked ? 'Linked: ' + u.mpesa_phone : 'Not linked';
+  badge.className = 'badge ' + (linked ? 'badge-green' : 'badge-grey');
+  if (linked && !$('#mpesaPhone').value) $('#mpesaPhone').value = u.mpesa_phone;
+
+  const cards = state.cards;
+  $('#cardsList').innerHTML = cards.length
+    ? cards.map((c) => `<div class="saved-card">
+        <div class="card-info">
+          <span class="card-brand-tag">${esc(c.brand)}</span>
+          <div><div class="num">•••• •••• •••• ${esc(c.last4)}</div><div class="exp">${esc(c.holder || '')} · Exp ${esc(c.exp)}</div></div>
+        </div>
+        <button class="btn btn-danger btn-xs" data-remove-card="${c.id}">Remove</button>
+      </div>`).join('')
+    : '<div class="empty">No cards saved yet.</div>';
+
+  const sel = $('#cardSelect');
+  const prev = sel.value;
+  sel.innerHTML = cards.length
+    ? cards.map((c) => `<option value="${c.id}">${esc(c.brand)} •••• ${esc(c.last4)}</option>`).join('')
+    : '<option value="">Add a card first</option>';
+  if (prev && cards.some((c) => String(c.id) === prev)) sel.value = prev;
+}
+
+/* ---------- activity ---------- */
+function bindActivity() {
+  $('#allTx').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-refund]');
+    if (!btn) return;
+    if (!confirm('Refund this payment to the sender?')) return;
+    try {
+      await api('/api/refund', { method: 'POST', body: { tx_id: Number(btn.dataset.refund) } });
+      await refreshMe();
+      toast('Refund issued', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+}
+
+function renderActivity() {
+  if (!state.user) return;
+  $('#allTx').innerHTML = txTable(state.transactions, { perspectiveId: state.user.id, allowRefund: true });
+}
+
+/* ---------- admin ---------- */
+function bindAdmin() {
+  // modals
+  $('#holdModal').addEventListener('click', (e) => { if (e.target.id === 'holdModal') closeHoldModal(); });
+  $('#holdCancel').addEventListener('click', closeHoldModal);
+  $('#holdForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api(`/api/admin/users/${$('#holdUserId').value}/hold`, {
+        method: 'POST', body: { amount: $('#holdAmount').value, reason: $('#holdReason').value }
+      });
+      closeHoldModal();
+      await refreshMe();
+      await loadAdmin();
+      toast('Funds placed on hold', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+
+  $('#withdrawHoldModal').addEventListener('click', (e) => { if (e.target.id === 'withdrawHoldModal') closeWithdrawHoldModal(); });
+  $('#withdrawHoldCancel').addEventListener('click', closeWithdrawHoldModal);
+  $('#withdrawHoldForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api(`/api/admin/holds/${$('#withdrawHoldId').value}/withdraw`, {
+        method: 'POST', body: { email: $('#withdrawHoldEmail').value }
+      });
+      closeWithdrawHoldModal();
+      await refreshMe();
+      await loadAdmin();
+      toast('Held funds withdrawn', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+
+  $('#limitsModal').addEventListener('click', (e) => { if (e.target.id === 'limitsModal') closeLimitsModal(); });
+  $('#limitsCancel').addEventListener('click', closeLimitsModal);
+  $('#limitsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api(`/api/admin/users/${$('#limitsUserId').value}/limits`, {
+        method: 'POST', body: { single_limit: $('#limitsSingle').value, daily_limit: $('#limitsDaily').value }
+      });
+      closeLimitsModal();
+      await refreshMe();
+      await loadAdmin();
+      toast('Limits updated', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+  });
+
+  // delegated actions in admin tables
+  $('#view-admin').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-admin-action]');
+    if (!btn) return;
+    const { adminAction, id } = btn.dataset;
+    try {
+      if (adminAction === 'limits') {
+        const u = state.admin.users.find((x) => String(x.id) === String(id));
+        if (!u) return;
+        $('#limitsUserId').value = u.id;
+        $('#limitsModalUser').textContent = `${u.name} (${u.email})`;
+        $('#limitsSingle').value = u.single_limit_cents / 100;
+        $('#limitsDaily').value = u.daily_limit_cents / 100;
+        $('#limitsModal').classList.remove('hidden');
+      } else if (adminAction === 'hold') {
+        const u = state.admin.users.find((x) => String(x.id) === String(id));
+        if (!u) return;
+        $('#holdUserId').value = u.id;
+        $('#holdModalUser').textContent = `${u.name} (${u.email}) — Available: ${money(u.balance_cents)}`;
+        $('#holdAmount').value = '';
+        $('#holdReason').value = 'Suspected fraud';
+        $('#holdModal').classList.remove('hidden');
+      } else if (adminAction === 'withdraw-hold') {
+        const h = state.admin.holds.find((x) => String(x.id) === String(id));
+        if (!h) return;
+        $('#withdrawHoldId').value = h.id;
+        $('#withdrawHoldInfo').textContent = `Hold #${h.id} — ${money(h.amount_cents)} from ${h.user_email}`;
+        $('#withdrawHoldEmail').value = '';
+        $('#withdrawHoldModal').classList.remove('hidden');
+      } else if (adminAction === 'release-hold') {
+        if (!confirm('Release this hold back to the user?')) return;
+        await api(`/api/admin/holds/${id}/release`, { method: 'POST', body: {} });
+        await refreshMe(); await loadAdmin();
+        toast('Hold released', 'success');
+      } else if (adminAction === 'refund') {
+        if (!confirm('Refund this transaction?')) return;
+        await api('/api/admin/refund', { method: 'POST', body: { tx_id: Number(id) } });
+        await refreshMe(); await loadAdmin();
+        toast('Refund completed', 'success');
+      } else if (adminAction === 'toggle-status') {
+        const u = state.admin.users.find((x) => String(x.id) === String(id));
+        if (!u) return;
+        const next = u.status === 'suspended' ? 'active' : 'suspended';
+        if (!confirm(`${next === 'suspended' ? 'Suspend' : 'Reactivate'} ${u.email}?`)) return;
+        await api(`/api/admin/users/${id}/status`, { method: 'POST', body: { status: next } });
+        await loadAdmin();
+        toast('Account ' + next, 'success');
+      } else if (adminAction === 'credit' || adminAction === 'debit') {
+        const u = state.admin.users.find((x) => String(x.id) === String(id));
+        if (!u) return;
+        const amount = prompt(`Amount to ${adminAction} ${u.email} (KES):`);
+        if (!amount) return;
+        const note = prompt('Note:', adminAction === 'credit' ? 'Admin credit' : 'Admin debit') || '';
+        await api(`/api/admin/users/${id}/credit`, { method: 'POST', body: { amount, mode: adminAction === 'debit' ? 'debit' : 'credit', note } });
+        await refreshMe(); await loadAdmin();
+        toast('Account ' + (adminAction === 'credit' ? 'credited' : 'debited'), 'success');
+      }
+    } catch (err) { toast(err.message, 'error'); }
+  });
+}
+
+function closeHoldModal() { $('#holdModal').classList.add('hidden'); }
+function closeWithdrawHoldModal() { $('#withdrawHoldModal').classList.add('hidden'); }
+function closeLimitsModal() { $('#limitsModal').classList.add('hidden'); }
+
+async function loadAdmin() {
+  if (!state.user || !state.user.is_admin) return;
+  try {
+    const [users, holds, txs, stats] = await Promise.all([
+      api('/api/admin/users'), api('/api/admin/holds'), api('/api/admin/transactions'), api('/api/admin/stats')
+    ]);
+    state.admin = { users: users.users, holds: holds.holds, transactions: txs.transactions, stats };
+    renderAdmin();
+  } catch (err) { toast(err.message, 'error'); }
+}
+
+function renderAdmin() {
+  const { users, holds, transactions, stats } = state.admin;
+  if (!stats) return;
+
+  $('#adminStats').innerHTML = `
+    <div class="stat-card"><div class="label">Accounts</div><div class="value">${stats.users}</div><div class="sub">Registered users</div></div>
+    <div class="stat-card"><div class="label">Total balances</div><div class="value">${money(stats.balances_cents)}</div><div class="sub">Available funds</div></div>
+    <div class="stat-card"><div class="label">Funds on hold</div><div class="value">${money(stats.held_cents)}</div><div class="sub">${stats.open_holds} open hold(s)</div></div>
+    <div class="stat-card"><div class="label">Payment volume</div><div class="value">${money(stats.volume_cents)}</div><div class="sub">Sends &amp; top-ups</div></div>`;
+
+  const usersRows = users.map((u) => {
+    const lim = (v) => (v > 0 ? money(v) : 'Unlimited');
+    return `<tr>
+      <td><div class="tx-title">${esc(u.name)} ${u.is_admin ? '<span class="badge badge-blue">Admin</span>' : ''}</div><div class="tx-sub">${esc(u.email)} · ID ${u.id}</div></td>
+      <td>${money(u.balance_cents)}</td>
+      <td>${u.held_cents ? `<span class="badge badge-amber">${money(u.held_cents)}</span>` : money(0)}</td>
+      <td class="tx-sub">${lim(u.single_limit_cents)} / ${lim(u.daily_limit_cents)}</td>
+      <td>${u.status === 'suspended' ? '<span class="badge badge-red">Suspended</span>' : '<span class="badge badge-green">Active</span>'}</td>
+      <td><div class="actions-cell">
+        <button class="btn btn-ghost btn-xs" data-admin-action="limits" data-id="${u.id}">Limits</button>
+        <button class="btn btn-yellow btn-xs" data-admin-action="hold" data-id="${u.id}">Hold</button>
+        <button class="btn btn-ghost btn-xs" data-admin-action="credit" data-id="${u.id}">Credit</button>
+        <button class="btn btn-ghost btn-xs" data-admin-action="debit" data-id="${u.id}">Debit</button>
+        <button class="btn ${u.status === 'suspended' ? 'btn-primary' : 'btn-danger'} btn-xs" data-admin-action="toggle-status" data-id="${u.id}">${u.status === 'suspended' ? 'Activate' : 'Suspend'}</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  $('#adminUsersTable').innerHTML = `<thead><tr><th>Account</th><th>Available</th><th>On hold</th><th>Limits (single / daily)</th><th>Status</th><th>Actions</th></tr></thead><tbody>${usersRows}</tbody>`;
+
+  const holdsRows = holds.length ? holds.map((h) => `<tr>
+      <td>#${h.id}</td>
+      <td><div class="tx-title">${esc(h.user_name)}</div><div class="tx-sub">${esc(h.user_email)}</div></td>
+      <td class="amount-bold">${money(h.amount_cents)}</td>
+      <td>${esc(h.reason || '')}</td>
+      <td>${h.status === 'held' ? '<span class="badge badge-amber">Held</span>' : h.status === 'released' ? '<span class="badge badge-green">Released</span>' : `<span class="badge badge-grey">Withdrawn${h.destination ? ' → ' + esc(h.destination) : ''}</span>`}</td>
+      <td class="tx-sub">${esc(fmtDate(h.created_at))}</td>
+      <td>${h.status === 'held' ? `<div class="actions-cell">
+        <button class="btn btn-ghost btn-xs" data-admin-action="release-hold" data-id="${h.id}">Release</button>
+        <button class="btn btn-primary btn-xs" data-admin-action="withdraw-hold" data-id="${h.id}">Withdraw</button>
+      </div>` : '—'}</td>
+    </tr>`).join('') : '<tr><td colspan="7" class="empty">No holds yet.</td></tr>';
+  $('#adminHoldsTable').innerHTML = `<thead><tr><th>ID</th><th>Account</th><th>Amount</th><th>Reason</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>${holdsRows}</tbody>`;
+
+  const refundable = ['send', 'deposit_mpesa', 'deposit_card', 'withdraw_mpesa', 'withdraw_card'];
+  const txRows = transactions.length ? transactions.map((t) => `<tr>
+      <td class="tx-sub">${esc(t.ref)}</td>
+      <td>${esc(t.type.replace(/_/g, ' '))}</td>
+      <td class="tx-sub">${esc(t.from_email || '—')}</td>
+      <td class="tx-sub">${esc(t.to_email || '—')}</td>
+      <td class="amount-bold">${money(t.amount_cents)}</td>
+      <td>${statusBadge(t.status)}</td>
+      <td class="tx-sub">${esc(fmtDate(t.created_at))}</td>
+      <td>${t.status === 'completed' && refundable.includes(t.type) ? `<button class="btn btn-danger btn-xs" data-admin-action="refund" data-id="${t.id}">Refund</button>` : '—'}</td>
+    </tr>`).join('') : '<tr><td colspan="8" class="empty">No transactions yet.</td></tr>';
+  $('#adminTxTable').innerHTML = `<thead><tr><th>Ref</th><th>Type</th><th>From</th><th>To</th><th>Amount</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody>${txRows}</tbody>`;
+}
+
+/* ---------- boot ---------- */
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
