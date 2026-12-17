@@ -248,13 +248,319 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
   .user-chip { display: none; }
 }
 
+/* ================= LANDING PAGE (paypal.com style) ================= */
+.landing { background: #fff; color: var(--ink); }
+.land-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.land-header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 28px; }
+.land-nav { display: flex; gap: 6px; flex: 1; }
+.land-nav a { text-decoration: none; color: #2c2e2f; font-weight: 600; font-size: 14.5px; padding: 8px 14px; border-radius: 999px; }
+.land-nav a:hover { background: #f0f4f9; color: var(--navy); }
+.land-actions { display: flex; gap: 10px; align-items: center; }
+
+.land-hero { background: linear-gradient(180deg, #f2f7fd 0%, #e8f1fb 55%, #ffffff 100%); overflow: hidden; }
+.land-hero-inner { max-width: 1180px; margin: 0 auto; padding: 66px 24px 74px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 44px; align-items: center; }
+.eyebrow { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--blue); background: #e3effb; padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
+.land-security .eyebrow { background: rgba(255,255,255,.15); color: #9fd2f5; }
+.land-hero h1 { font-size: 48px; line-height: 1.08; letter-spacing: -1.4px; color: var(--navy); margin-bottom: 18px; font-weight: 800; }
+.land-hero p { font-size: 18px; color: #4a5457; max-width: 520px; margin-bottom: 26px; }
+.land-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.land-cta.center { justify-content: center; margin-top: 30px; }
+.land-cta .btn { padding: 14px 28px; font-size: 16px; }
+.land-trust { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 26px; color: #44535a; font-size: 13.5px; font-weight: 600; }
+
+.land-hero-art { position: relative; display: flex; justify-content: center; align-items: center; min-height: 340px; }
+.mock-wallet {
+  width: 350px; max-width: 100%; border-radius: 22px; padding: 24px;
+  background: linear-gradient(135deg, #001d5c 0%, var(--navy) 42%, var(--blue) 100%);
+  color: #fff; box-shadow: 0 26px 60px rgba(0, 48, 135, .35); transform: rotate(-3deg);
+}
+.mock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
+.mock-brand { font-style: italic; font-weight: 800; font-size: 22px; letter-spacing: -.5px; }
+.mock-brand .pay { color: #fff; } .mock-brand .pal { color: #7ed0f5; }
+.mock-chip { width: 38px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #ffe38a, #d9a520); }
+.mock-label { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: #b9d3ef; font-weight: 700; }
+.mock-amount { font-size: 33px; font-weight: 800; letter-spacing: -.6px; margin: 4px 0 22px; }
+.mock-number { font-size: 15px; letter-spacing: 2px; color: #d6e6fa; margin-bottom: 18px; font-weight: 600; }
+.mock-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #b9d3ef; font-weight: 600; }
+.mock-visa { font-style: italic; font-weight: 800; color: #fff; font-size: 18px; letter-spacing: 1px; }
+.float-chip {
+  position: absolute; background: #fff; color: var(--navy); font-size: 13px; font-weight: 700;
+  padding: 10px 15px; border-radius: 999px; box-shadow: 0 10px 28px rgba(0,48,135,.16); border: 1px solid #e3ebf5; white-space: nowrap;
+}
+.chip-one { top: 6px; right: 0; }
+.chip-two { bottom: 26px; left: 0; }
+.chip-three { bottom: -6px; right: 22px; background: #e4f7ec; color: #16794a; border-color: #c6ecd8; }
+
+.land-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fbfcfe; }
+.land-strip-inner { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; text-align: center; }
+.land-strip-inner b { display: block; font-size: 24px; color: var(--navy); font-weight: 800; letter-spacing: -.5px; }
+.land-strip-inner span { font-size: 13px; color: var(--muted); }
+
+.land-section { padding: 74px 0; }
+.land-section.alt { background: #f5f8fc; }
+.land-section-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.land-section h2 { font-size: 36px; line-height: 1.14; letter-spacing: -.8px; color: var(--navy); margin-bottom: 12px; font-weight: 800; max-width: 720px; }
+.land-lead { font-size: 17px; color: #4a5457; max-width: 640px; margin-bottom: 34px; }
+.feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.feature-grid.three { grid-template-columns: repeat(3, 1fr); }
+.feature-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: 0 4px 18px rgba(0,48,135,.05); }
+.feature-card.highlight { background: linear-gradient(140deg, var(--navy), var(--blue)); color: #fff; border: 0; }
+.feature-card.highlight h3, .feature-card.highlight p { color: #fff; }
+.feature-card.highlight p { color: #c9dbf5; }
+.feature-ico { width: 44px; height: 44px; border-radius: 12px; background: #e8f1fb; color: var(--blue); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; margin-bottom: 14px; }
+.feature-big { font-size: 30px; font-weight: 800; letter-spacing: -.6px; margin-bottom: 12px; color: #ffd76a; }
+.feature-card h3 { font-size: 17px; margin-bottom: 8px; color: var(--navy); }
+.feature-card p { font-size: 14px; color: #5a6467; line-height: 1.5; }
+
+.land-security { background: linear-gradient(140deg, #001d5c, var(--navy) 55%, var(--blue)); color: #fff; padding: 74px 0; }
+.land-security h2 { color: #fff; }
+.land-security .land-lead { color: #c9dbf5; }
+.security-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 10px; }
+.sec-item { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 20px; }
+.sec-item b { display: block; font-size: 15.5px; margin-bottom: 6px; }
+.sec-item span { font-size: 13.5px; color: #c9dbf5; line-height: 1.5; }
+
+.land-app-band { background: linear-gradient(120deg, #e8f1fb, #d9ebfc); padding: 54px 0; }
+.app-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; flex-wrap: wrap; }
+.app-band-inner h2 { font-size: 30px; margin-bottom: 8px; }
+.app-band-inner p { color: #4a5457; max-width: 620px; }
+
+.land-footer { background: #fff; border-top: 1px solid var(--line); padding: 48px 0 34px; }
+.land-footer-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 30px; }
+.foot-cols h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .7px; color: var(--navy); margin-bottom: 12px; }
+.foot-cols a { display: block; text-decoration: none; color: #5a6467; font-size: 14px; padding: 4px 0; }
+.foot-cols a:hover { color: var(--blue); }
+.foot-legal { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 12.5px; display: grid; gap: 6px; }
+
+.back-link { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; align-self: flex-start; margin-bottom: 26px; }
+.back-link:hover { background: rgba(255,255,255,.2); }
+.auth-sub { font-size: 13.5px; color: var(--muted); margin-top: -12px; }
+
+@media (max-width: 980px) {
+  .land-nav { display: none; }
+  .land-hero-inner { grid-template-columns: 1fr; padding: 44px 20px 54px; gap: 36px; }
+  .land-hero h1 { font-size: 36px; }
+  .land-hero-art { min-height: 300px; }
+  .feature-grid, .feature-grid.three, .security-grid { grid-template-columns: repeat(2, 1fr); }
+  .land-strip-inner { grid-template-columns: repeat(2, 1fr); }
+  .land-section h2 { font-size: 28px; }
+  .land-section { padding: 52px 0; }
+  .foot-cols { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .land-header-inner { padding: 12px 16px; gap: 12px; }
+  .land-actions .btn { padding: 8px 13px; font-size: 13px; }
+  .land-hero h1 { font-size: 31px; }
+  .land-hero p { font-size: 16px; }
+  .feature-grid, .feature-grid.three, .security-grid { grid-template-columns: 1fr; }
+  .float-chip { font-size: 11.5px; padding: 8px 12px; }
+  .chip-one { right: -4px; } .chip-two { left: -4px; }
+  .app-band-inner { flex-direction: column; align-items: flex-start; }
+}
+
 </style>
 </head>
 <body>
 
+<!-- LANDING VIEW -->
+<div id="landingView" class="landing">
+  <header class="land-header">
+    <div class="land-header-inner">
+      <div class="logo">
+        <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
+          <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
+          <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
+        </svg>
+        <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+      </div>
+      <nav class="land-nav" aria-label="Main">
+        <a href="#paySmarter">Personal</a>
+        <a href="#sendSmarter">Send &amp; Receive</a>
+        <a href="#saveSmarter">Save</a>
+        <a href="#security">Security</a>
+      </nav>
+      <div class="land-actions">
+        <button class="btn btn-ghost-dark btn-sm" data-open-auth="login">Log In</button>
+        <button class="btn btn-primary btn-sm" data-open-auth="register">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="land-hero">
+    <div class="land-hero-inner">
+      <div class="land-hero-copy">
+        <span class="eyebrow">Personal &amp; Business</span>
+        <h1>The safer, easier way to pay, send, and save.</h1>
+        <p>Shine all season with PayPal — flexible and rewarding ways to shop, send money, and manage your balance. Load up with MPesa or a bank card and pay any PayPal account in seconds.</p>
+        <div class="land-cta">
+          <button class="btn btn-primary" data-open-auth="register">Create your account</button>
+          <button class="btn btn-ghost-dark" data-open-auth="login">Log in</button>
+        </div>
+        <div class="land-trust">
+          <span>✓ Encrypted payments</span>
+          <span>✓ Buyer protection</span>
+          <span>✓ MPesa &amp; cards</span>
+        </div>
+      </div>
+      <div class="land-hero-art">
+        <div class="mock-wallet">
+          <div class="mock-top">
+            <span class="mock-brand"><span class="pay">Pay</span><span class="pal">Pal</span></span>
+            <span class="mock-chip"></span>
+          </div>
+          <div class="mock-label">PayPal balance</div>
+          <div class="mock-amount">KES 12,480.00</div>
+          <div class="mock-number">•••• •••• •••• 4821</div>
+          <div class="mock-bottom"><span>PayPal Debit Card</span><span class="mock-visa">VISA</span></div>
+        </div>
+        <div class="float-chip chip-one">↓ + KES 1,000 received</div>
+        <div class="float-chip chip-two">✓ MPesa linked</div>
+        <div class="float-chip chip-three">↑ Payment sent</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="land-strip">
+    <div class="land-strip-inner">
+      <div><b>150M+</b><span>active accounts worldwide</span></div>
+      <div><b>200+</b><span>markets and currencies</span></div>
+      <div><b>24/7</b><span>fraud monitoring</span></div>
+      <div><b>0 fees</b><span>to send to friends &amp; family</span></div>
+    </div>
+  </div>
+
+  <section id="paySmarter" class="land-section">
+    <div class="land-section-inner">
+      <span class="eyebrow blue">pay smarter</span>
+      <h2>Shop in stores and online</h2>
+      <p class="land-lead">Tap to pay in stores with the PayPal Debit Card and earn rewards online with PayPal checkout.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-ico">4</div>
+          <h3>Pay in 4</h3>
+          <p>Interest-free payments, paid every two weeks. No late fees.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">%</div>
+          <h3>5% back</h3>
+          <p>Earn cash back in your monthly category when you check out with your PayPal Debit Card.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">★</div>
+          <h3>Rewards from brands you love</h3>
+          <p>Get hundreds of offers from top retailers, restaurants, and more.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">💳</div>
+          <h3>Pay now or pay monthly</h3>
+          <p>Choose 3, 6, 12, or 24 monthly payments with $0 down.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sendSmarter" class="land-section alt">
+    <div class="land-section-inner">
+      <span class="eyebrow blue">send smarter</span>
+      <h2>Send money to just about anyone, anywhere</h2>
+      <p class="land-lead">Money sent as easily as a text. It's free to send to friends and family when you use your PayPal balance.</p>
+      <div class="feature-grid three">
+        <div class="feature-card">
+          <div class="feature-ico">↑</div>
+          <h3>Send</h3>
+          <p>Send in seconds to any PayPal account by email — no searching for usernames.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">↓</div>
+          <h3>Receive</h3>
+          <p>Request money easily. Share your PayPal email and get paid instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">◎</div>
+          <h3>Load &amp; withdraw</h3>
+          <p>Add money with MPesa or a bank card, then withdraw whenever you want.</p>
+        </div>
+      </div>
+      <div class="land-cta center">
+        <button class="btn btn-primary" data-open-auth="register">Get started — it's free</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="saveSmarter" class="land-section">
+    <div class="land-section-inner">
+      <span class="eyebrow blue">save smarter</span>
+      <h2>Make your money work harder. It's easy. Really easy.</h2>
+      <div class="feature-grid">
+        <div class="feature-card highlight">
+          <div class="feature-big">4.00% APY</div>
+          <h3>PayPal Savings</h3>
+          <p>It's free to set up, FDIC insured and held at Synchrony Bank — and you can roll in all the rewards you earn with PayPal.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">₿</div>
+          <h3>Crypto the easy way</h3>
+          <p>Confidently buy, sell, and transfer crypto on PayPal. We don't share your full financial information.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">◎</div>
+          <h3>PayPal Debit Card</h3>
+          <p>Spend your balance anywhere Mastercard is accepted and earn cash back on everyday purchases.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">✈</div>
+          <h3>Send internationally</h3>
+          <p>Send money to 110+ countries in almost any currency, with delivery options to fit your needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="land-security">
+    <div class="land-section-inner">
+      <span class="eyebrow">security</span>
+      <h2>Safety and privacy are our priority</h2>
+      <p class="land-lead">Your payments are encrypted and we don't share your full financial info.</p>
+      <div class="security-grid">
+        <div class="sec-item"><b>Encrypted payments</b><span>Every transaction is protected with industry-standard encryption.</span></div>
+        <div class="sec-item"><b>Buyer protection</b><span>Eligible purchases are covered if something goes wrong.</span></div>
+        <div class="sec-item"><b>Fraud monitoring</b><span>We watch your account around the clock and flag anything unusual.</span></div>
+        <div class="sec-item"><b>You're in control</b><span>Set limits, hold suspicious funds, and manage refunds in one place.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="land-app-band">
+    <div class="land-section-inner app-band-inner">
+      <div>
+        <h2>All in the PayPal app</h2>
+        <p>It's your do-it-all digital wallet. Load up on offers before you shop, track your payments, and manage it all on the go.</p>
+      </div>
+      <button class="btn btn-yellow" data-open-auth="register">Get Started</button>
+    </div>
+  </section>
+
+  <footer class="land-footer">
+    <div class="land-footer-inner">
+      <div class="foot-cols">
+        <div><h4>Help</h4><a href="#security">Security</a><a href="#sendSmarter">Send money</a><a href="#saveSmarter">Savings</a><a href="#paySmarter">Rewards</a></div>
+        <div><h4>Send &amp; Receive</h4><a href="#sendSmarter">Send money</a><a href="#sendSmarter">Request money</a><a href="#sendSmarter">Load with MPesa</a><a href="#sendSmarter">Bank cards</a></div>
+        <div><h4>Company</h4><a href="#landingView">About</a><a href="#landingView">Blog</a><a href="#landingView">Jobs</a><a href="#landingView">Investor relations</a></div>
+        <div><h4>Legal</h4><a href="#landingView">Privacy</a><a href="#landingView">Cookies</a><a href="#landingView">Terms</a><a href="#landingView">Accessibility</a></div>
+      </div>
+      <div class="foot-legal">
+        <p>PayPal, Inc. is licensed as a Money Transmitter by the New York State Department of Financial Services. PayPal is a financial technology company, not a bank.</p>
+        <p>© 1999–2026 PayPal, Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
 <!-- AUTH VIEW -->
-<div id="authView" class="auth-wrap">
+<div id="authView" class="auth-wrap hidden">
   <div class="auth-brand">
+    <button class="back-link" data-back-home>← Back to paypal.com</button>
     <div class="auth-logo">
       <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
         <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
@@ -291,6 +597,7 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
 
     <form id="registerForm" class="auth-form hidden">
       <h2>Create your PayPal account</h2>
+      <p class="auth-sub">Personal account — send, spend, and manage your money. All from one place.</p>
       <label>Full name
         <input type="text" id="regName" placeholder="Jane Doe" required>
       </label>
@@ -962,12 +1269,28 @@ async function api(path, opts = {}) {
 }
 
 /* ---------- auth ---------- */
-function showAuth() {
+function activateAuthTab(tab) {
+  $$('.auth-tab').forEach((b) => b.classList.toggle('active', b.dataset.authtab === tab));
+  $('#loginForm').classList.toggle('hidden', tab !== 'login');
+  $('#registerForm').classList.toggle('hidden', tab !== 'register');
+}
+function showLanding() {
   state.user = null;
+  $('#landingView').classList.remove('hidden');
+  $('#authView').classList.add('hidden');
+  $('#appView').classList.add('hidden');
+  window.scrollTo({ top: 0 });
+}
+function showAuth(tab = 'login') {
+  state.user = null;
+  $('#landingView').classList.add('hidden');
   $('#authView').classList.remove('hidden');
   $('#appView').classList.add('hidden');
+  activateAuthTab(tab);
+  window.scrollTo({ top: 0 });
 }
 function showApp() {
+  $('#landingView').classList.add('hidden');
   $('#authView').classList.add('hidden');
   $('#appView').classList.remove('hidden');
 }
@@ -985,7 +1308,7 @@ async function init() {
     showApp();
     switchView('home');
   } catch {
-    showAuth();
+    showLanding();
   }
 }
 
@@ -1004,12 +1327,11 @@ async function refreshMe() {
 }
 
 function bindAuth() {
-  $$('.auth-tab').forEach((btn) => btn.addEventListener('click', () => {
-    $$('.auth-tab').forEach((b) => b.classList.toggle('active', b === btn));
-    const tab = btn.dataset.authtab;
-    $('#loginForm').classList.toggle('hidden', tab !== 'login');
-    $('#registerForm').classList.toggle('hidden', tab !== 'register');
-  }));
+  $$('.auth-tab').forEach((btn) => btn.addEventListener('click', () => activateAuthTab(btn.dataset.authtab)));
+
+  // landing page -> auth screen
+  $$('[data-open-auth]').forEach((btn) => btn.addEventListener('click', () => showAuth(btn.dataset.openAuth)));
+  $$('[data-back-home]').forEach((btn) => btn.addEventListener('click', () => showLanding()));
 
   $('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1038,7 +1360,7 @@ function bindAuth() {
   $('#logoutBtn').addEventListener('click', async () => {
     try { await api('/api/logout', { method: 'POST', body: {} }); } catch { /* ignore */ }
     $('#loginForm').reset();
-    showAuth();
+    showLanding();
   });
 }
 
