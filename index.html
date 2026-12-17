@@ -6,7 +6,7 @@
 <title>PayPal: Pay, Send and Save Money with PayPal</title>
 <meta name="description" content="Pay, send, and save smarter with PayPal. Send money to just about anyone, load up with MPesa or a bank card, and manage your balance from one place.">
 <meta name="theme-color" content="#003087">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 56'%3E%3Cpath d='M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z' fill='%23003087'/%3E%3Cpath d='M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z' fill='%23009CDE'/%3E%3C/svg%3E">
+<link rel="icon" href="https://www.paypalobjects.com/marketing/web/logos/paypal-mark-color_new.svg">
 <style>
 :root {
   --navy: #003087;
@@ -418,6 +418,87 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
   .acct-type { grid-template-columns: 1fr; }
 }
 
+/* ================= PAYPAL.COM ASSET CLONE ================= */
+@font-face {
+  font-family: "PayPalOpen";
+  src: url("https://www.paypalobjects.com/paypal-ui/fonts/PayPalOpen-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "PayPalOpen";
+  src: url("https://www.paypalobjects.com/paypal-ui/fonts/PayPalOpen-Bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+body { font-family: "PayPalOpen", "PayPal Pro Text VF", "Helvetica Neue", Helvetica, Arial, "PayPal Open", system-ui, sans-serif; }
+.pp-mark-img { height: 32px; width: auto; display: block; }
+.pp-wordmark-img { height: 21px; width: auto; display: block; }
+.land-header .logo, .topbar .logo { gap: 7px; }
+.auth-header .pp-mark-img { height: 36px; }
+.auth-header .pp-wordmark-img { height: 24px; }
+.auth-header .pp-logo-btn { gap: 8px; }
+
+/* landing sections (paypal.com) */
+.pp-hero { background: linear-gradient(180deg, #f5f8fc 0%, #e9f2fb 60%, #fff 100%); overflow: hidden; }
+.pp-hero-inner { max-width: 1180px; margin: 0 auto; padding: 48px 24px 62px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.pp-hero-copy h1 { font-size: 52px; line-height: 1.05; letter-spacing: -1.6px; color: var(--navy); font-weight: 800; margin-bottom: 16px; }
+.pp-hero-copy p { font-size: 19px; color: #4a5457; margin-bottom: 26px; max-width: 470px; }
+.pp-hero-img img { width: 100%; border-radius: 22px; display: block; box-shadow: 0 20px 50px rgba(0,48,135,.18); object-fit: cover; max-height: 390px; }
+.pp-section { padding: 70px 0; }
+.pp-section.alt { background: #f5f8fc; }
+.pp-section-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.pp-section h2 { font-size: 38px; line-height: 1.12; letter-spacing: -.9px; color: var(--navy); font-weight: 800; margin-bottom: 14px; max-width: 760px; }
+.pp-section .land-lead { margin-bottom: 30px; }
+.pp-section-inner.split { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+.pp-section-inner.split.reverse { grid-template-columns: 1.05fr .95fr; }
+.pp-img-card { border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,48,135,.12); background: #fff; }
+.pp-img-card img { width: 100%; height: 100%; display: block; object-fit: cover; max-height: 460px; }
+.dark-card { box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+.pp-split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; margin-bottom: 40px; }
+.feature-grid.two { grid-template-columns: repeat(2, 1fr); }
+.feature-grid.four { grid-template-columns: repeat(4, 1fr); }
+.feature-card.mini { padding: 18px; }
+.pp-brands { border-top: 1px solid var(--line); padding-top: 30px; }
+.pp-brands h3 { font-size: 20px; color: var(--navy); margin-bottom: 18px; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.brand-row img { height: 34px; width: auto; max-width: 120px; object-fit: contain; opacity: .85; }
+.paylater-card img { width: 100%; height: 140px; object-fit: contain; border-radius: 12px; margin-bottom: 14px; background: #f2f6fb; }
+.paylater-card h3 { font-size: 15.5px; }
+.paylater-card a { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.paylater-card a:hover { text-decoration: underline; }
+.security-grid.two { grid-template-columns: repeat(2, 1fr); }
+.footnote { margin-top: 24px; font-size: 11.5px; color: var(--muted); max-width: 860px; line-height: 1.55; }
+.foot-top-links { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.foot-top-links a { text-decoration: none; color: #3a4446; font-weight: 600; font-size: 14px; }
+.foot-top-links a:hover { color: var(--blue); }
+.foot-country { font-weight: 700; color: #3a4446; }
+.land-footer .foot-legal { border-top: 0; padding-top: 0; }
+
+/* two-step login */
+.login-email-chip { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; background: #f4f7fa; border: 1px solid var(--line); border-radius: 9px; padding: 10px 13px; font-size: 14px; font-weight: 600; }
+.login-email-chip .link-btn { font-size: 13px; }
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { padding-right: 66px; }
+.pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--blue); font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; padding: 6px 8px; }
+#loginPasswordStep label { display: grid; }
+
+@media (max-width: 980px) {
+  .pp-hero-inner { grid-template-columns: 1fr; padding: 38px 20px 48px; gap: 28px; }
+  .pp-hero-copy h1 { font-size: 38px; }
+  .pp-section-inner.split, .pp-section-inner.split.reverse, .pp-split { grid-template-columns: 1fr; gap: 26px; }
+  .pp-section h2 { font-size: 29px; }
+  .pp-section { padding: 50px 0; }
+  .feature-grid.four { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid.two { grid-template-columns: repeat(2, 1fr); }
+  .brand-row { justify-content: center; }
+}
+@media (max-width: 620px) {
+  .pp-hero-copy h1 { font-size: 32px; }
+  .feature-grid.four, .feature-grid.two { grid-template-columns: 1fr; }
+  .security-grid.two { grid-template-columns: 1fr; }
+  .pp-img-card img { max-height: 320px; }
+  .pp-section-inner.split.reverse .pp-img-card { order: -1; }
+}
+
 </style>
 </head>
 <body>
@@ -427,16 +508,13 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
   <header class="land-header">
     <div class="land-header-inner">
       <div class="logo">
-        <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
-          <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
-          <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
-        </svg>
-        <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+        <img class="pp-mark-img" src="https://www.paypalobjects.com/marketing/web/logos/paypal-mark-color_new.svg" alt="">
+        <img class="pp-wordmark-img" src="https://www.paypalobjects.com/marketing/web/logos/paypal-wordmark-color_new.svg" alt="PayPal">
       </div>
       <nav class="land-nav" aria-label="Main">
         <a href="#paySmarter">Personal</a>
         <a href="#sendSmarter">Send &amp; Receive</a>
-        <a href="#saveSmarter">Save</a>
+        <a href="#saveSmarter">Manage Your Money</a>
         <a href="#security">Security</a>
       </nav>
       <div class="land-actions">
@@ -446,15 +524,15 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
     </div>
   </header>
 
-  <section class="land-hero">
-    <div class="land-hero-inner">
-      <div class="land-hero-copy">
-        <span class="eyebrow">Personal &amp; Business</span>
-        <h1>The safer, easier way to pay, send, and save.</h1>
-        <p>Shine all season with PayPal — flexible and rewarding ways to shop, send money, and manage your balance. Load up with MPesa or a bank card and pay any PayPal account in seconds.</p>
+  <!-- HERO -->
+  <section class="pp-hero">
+    <div class="pp-hero-inner">
+      <div class="pp-hero-copy">
+        <h1>Shine all season with PayPal</h1>
+        <p>Fill your holiday with flexible and rewarding ways to shop and pay.</p>
         <div class="land-cta">
-          <button class="btn btn-primary" data-open-auth="register">Create your account</button>
-          <button class="btn btn-ghost-dark" data-open-auth="login">Log in</button>
+          <button class="btn btn-primary" data-open-auth="register">Get Started</button>
+          <button class="btn btn-ghost-dark" data-open-auth="login">Log In</button>
         </div>
         <div class="land-trust">
           <span>✓ Encrypted payments</span>
@@ -462,96 +540,172 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
           <span>✓ MPesa &amp; cards</span>
         </div>
       </div>
-      <div class="land-hero-art">
-        <div class="mock-wallet">
-          <div class="mock-top">
-            <span class="mock-brand"><span class="pay">Pay</span><span class="pal">Pal</span></span>
-            <span class="mock-chip"></span>
-          </div>
-          <div class="mock-label">PayPal balance</div>
-          <div class="mock-amount">KES 12,480.00</div>
-          <div class="mock-number">•••• •••• •••• 4821</div>
-          <div class="mock-bottom"><span>PayPal Debit Card</span><span class="mock-visa">VISA</span></div>
-        </div>
-        <div class="float-chip chip-one">↓ + KES 1,000 received</div>
-        <div class="float-chip chip-two">✓ MPesa linked</div>
-        <div class="float-chip chip-three">↑ Payment sent</div>
+      <div class="pp-hero-img">
+        <img src="https://www.paypalobjects.com/marketing/web26/oslo/oslo-consumer/mobile_homepage_hero_fifestyle-fullbleed.jpg?quality=75&width=1200" alt="Shop with PayPal">
       </div>
     </div>
   </section>
 
-  <div class="land-strip">
-    <div class="land-strip-inner">
-      <div><b>150M+</b><span>active accounts worldwide</span></div>
-      <div><b>200+</b><span>markets and currencies</span></div>
-      <div><b>24/7</b><span>fraud monitoring</span></div>
-      <div><b>0 fees</b><span>to send to friends &amp; family</span></div>
+  <!-- BRAND HERO: Pay, send, and save smarter -->
+  <section class="pp-section pp-brand-section">
+    <div class="pp-section-inner split">
+      <div class="pp-img-card">
+        <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/brand-moment-hero-tablet-up-v1.jpg?quality=75&width=1200" alt="Pay, send, and save smarter">
+      </div>
+      <div>
+        <span class="eyebrow blue">brand moment</span>
+        <h2>Pay, send, and save smarter</h2>
+        <p class="land-lead">Load funds with MPesa or a bank card, pay any PayPal account in seconds, and manage your money from one dashboard.</p>
+        <div class="land-cta">
+          <button class="btn btn-primary" data-open-auth="register">Create your account</button>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <section id="paySmarter" class="land-section">
-    <div class="land-section-inner">
+  <!-- PAY SMARTER -->
+  <section id="paySmarter" class="pp-section alt">
+    <div class="pp-section-inner">
       <span class="eyebrow blue">pay smarter</span>
       <h2>Shop in stores and online</h2>
       <p class="land-lead">Tap to pay in stores with the PayPal Debit Card and earn rewards online with PayPal checkout.</p>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="feature-ico">4</div>
+      <div class="pp-split">
+        <div class="feature-grid two">
+          <div class="feature-card">
+            <div class="feature-ico">4</div>
+            <h3>Pay in 4</h3>
+            <p>Interest-free payments, paid every two weeks. No late fees. Won't affect your credit score to apply.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-ico">%</div>
+            <h3>+5% back</h3>
+            <p>Also get 5% on purchases in your monthly category when you check out with your PayPal Debit Card.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-ico">★</div>
+            <h3>Hundreds of offers</h3>
+            <p>Get rewards from the brands you love — Adidas, Sony, Instacart, Ticketmaster, and more.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-ico">💳</div>
+            <h3>PayPal Debit Card</h3>
+            <p>Spend your balance everywhere Mastercard is accepted and earn cash back on everyday purchases.</p>
+          </div>
+        </div>
+        <div class="pp-img-card">
+          <img src="https://www.paypalobjects.com/marketing/web26/oslo/oslo-consumer/us-homepage-feature-split-section.jpg?quality=75&width=1200" alt="Shop in stores and online">
+        </div>
+      </div>
+      <div class="pp-brands">
+        <h3>Get rewards from the brands you love</h3>
+        <div class="brand-row">
+          <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/logo_adidas.png?quality=75&width=400" alt="Adidas">
+          <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/flowers-logo.png?quality=75&width=400" alt="1-800-Flowers">
+          <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/sony-logo.png?quality=75&width=400" alt="Sony">
+          <img src="https://paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/logo_origins.jpg?quality=75&width=400" alt="Origins">
+          <img src="https://paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/logo_instacart_v2.png?quality=75&width=400" alt="Instacart">
+          <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/nobull-logo.png?quality=75&width=400" alt="Nobull">
+          <img src="https://paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/logo_ticketmaster_v2.png?quality=75&width=400" alt="Ticketmaster">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAY OVER TIME -->
+  <section class="pp-section">
+    <div class="pp-section-inner">
+      <span class="eyebrow blue">pay later</span>
+      <h2>Pay now or pay over time.<br>It's your choice.</h2>
+      <p class="land-lead">Flexible ways to pay at checkout — choose the option that works for you.</p>
+      <div class="feature-grid four">
+        <div class="feature-card paylater-card">
+          <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/layered-card-01_size-desktop_v1.jpg?quality=75&width=600" alt="Pay in 4">
           <h3>Pay in 4</h3>
           <p>Interest-free payments, paid every two weeks. No late fees.</p>
+          <a href="#" onclick="return false">Learn About Pay in 4</a>
         </div>
-        <div class="feature-card">
-          <div class="feature-ico">%</div>
-          <h3>5% back</h3>
-          <p>Earn cash back in your monthly category when you check out with your PayPal Debit Card.</p>
+        <div class="feature-card paylater-card">
+          <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/layered-card-02_size-desktop_v1.jpg?quality=75&width=600" alt="Pay Monthly">
+          <h3>Pay Monthly in 3, 6, 12, or 24 payments</h3>
+          <p>With $0 down. No sign-up fees or late fees.</p>
+          <a href="#" onclick="return false">Learn About Pay Monthly</a>
         </div>
-        <div class="feature-card">
-          <div class="feature-ico">★</div>
-          <h3>Rewards from brands you love</h3>
-          <p>Get hundreds of offers from top retailers, restaurants, and more.</p>
+        <div class="feature-card paylater-card">
+          <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/layered-card-05_size-desktop.jpg?quality=75&width=600" alt="Cashback Mastercard">
+          <h3>Pay with the PayPal Cashback Mastercard®</h3>
+          <p>Earn 3% cash back when you check out with PayPal and 1.5% on all other Mastercard purchases.</p>
+          <a href="#" onclick="return false">Apply for the Credit Card</a>
         </div>
-        <div class="feature-card">
-          <div class="feature-ico">💳</div>
-          <h3>Pay now or pay monthly</h3>
-          <p>Choose 3, 6, 12, or 24 monthly payments with $0 down.</p>
+        <div class="feature-card paylater-card">
+          <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/layered-card-03_size-desktop_v1.jpg?quality=75&width=600" alt="PayPal Credit Card">
+          <h3>Special financing with the PayPal Credit Card</h3>
+          <p>Enjoy special financing on all purchases of $149+ everywhere PayPal or Mastercard is accepted.</p>
+          <a href="#" onclick="return false">Learn More</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="sendSmarter" class="land-section alt">
-    <div class="land-section-inner">
-      <span class="eyebrow blue">send smarter</span>
-      <h2>Send money to just about anyone, anywhere</h2>
-      <p class="land-lead">Money sent as easily as a text. It's free to send to friends and family when you use your PayPal balance.</p>
-      <div class="feature-grid three">
-        <div class="feature-card">
-          <div class="feature-ico">↑</div>
-          <h3>Send</h3>
-          <p>Send in seconds to any PayPal account by email — no searching for usernames.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-ico">↓</div>
-          <h3>Receive</h3>
-          <p>Request money easily. Share your PayPal email and get paid instantly.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-ico">◎</div>
-          <h3>Load &amp; withdraw</h3>
-          <p>Add money with MPesa or a bank card, then withdraw whenever you want.</p>
+  <!-- SECURITY -->
+  <section id="security" class="land-security">
+    <div class="pp-section-inner split">
+      <div>
+        <span class="eyebrow">security</span>
+        <h2>Safety and privacy are our priority</h2>
+        <p class="land-lead">Your payments are encrypted and we don't share your full financial info.</p>
+        <div class="security-grid two">
+          <div class="sec-item"><b>Encrypted payments</b><span>Every transaction is protected with industry-standard encryption.</span></div>
+          <div class="sec-item"><b>Buyer protection</b><span>Eligible purchases are covered if something goes wrong.</span></div>
+          <div class="sec-item"><b>Fraud monitoring</b><span>We watch your account around the clock and flag anything unusual.</span></div>
+          <div class="sec-item"><b>You're in control</b><span>Set limits, hold suspicious funds, and manage refunds in one place.</span></div>
         </div>
       </div>
-      <div class="land-cta center">
-        <button class="btn btn-primary" data-open-auth="register">Get started — it's free</button>
+      <div class="pp-img-card dark-card">
+        <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/featured-stack_size-desktop.jpg?quality=75&width=900" alt="Security and privacy">
       </div>
     </div>
   </section>
 
-  <section id="saveSmarter" class="land-section">
-    <div class="land-section-inner">
+  <!-- SEND SMARTER -->
+  <section id="sendSmarter" class="pp-section">
+    <div class="pp-section-inner split reverse">
+      <div class="pp-img-card">
+        <img src="https://www.paypalobjects.com/marketing/web23/us/en/ppe/homepage-consumer/branded-moment-send-size-desktop.jpg?quality=75&width=1000" alt="Send money with PayPal">
+      </div>
+      <div>
+        <span class="eyebrow blue">send smarter</span>
+        <h2>Send money to just about anyone, anywhere</h2>
+        <p class="land-lead">Money sent as easily as a text. Send in seconds, request with a link, and load up with MPesa or a bank card.</p>
+        <div class="feature-grid three">
+          <div class="feature-card mini">
+            <div class="feature-ico">↑</div>
+            <h3>Send</h3>
+            <p>Send in seconds to any PayPal account by email. No searching for usernames.</p>
+          </div>
+          <div class="feature-card mini">
+            <div class="feature-ico">↓</div>
+            <h3>Receive</h3>
+            <p>Request money easily. Share your PayPal email and get paid instantly.</p>
+          </div>
+          <div class="feature-card mini">
+            <div class="feature-ico">◎</div>
+            <h3>Load &amp; withdraw</h3>
+            <p>Add money with MPesa or a card, then withdraw whenever you want.</p>
+          </div>
+        </div>
+        <div class="land-cta" style="margin-top:24px">
+          <button class="btn btn-primary" data-open-auth="register">Send Money</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVE SMARTER -->
+  <section id="saveSmarter" class="pp-section alt">
+    <div class="pp-section-inner">
       <span class="eyebrow blue">save smarter</span>
-      <h2>Make your money work harder. It's easy. Really easy.</h2>
-      <div class="feature-grid">
+      <h2>Make your money work harder.<br>It's easy. Really easy.</h2>
+      <div class="feature-grid four">
         <div class="feature-card highlight">
           <div class="feature-big">4.00% APY</div>
           <h3>PayPal Savings</h3>
@@ -563,53 +717,54 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
           <p>Confidently buy, sell, and transfer crypto on PayPal. We don't share your full financial information.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-ico">◎</div>
-          <h3>PayPal Debit Card</h3>
-          <p>Spend your balance anywhere Mastercard is accepted and earn cash back on everyday purchases.</p>
-        </div>
-        <div class="feature-card">
           <div class="feature-ico">✈</div>
           <h3>Send internationally</h3>
           <p>Send money to 110+ countries in almost any currency, with delivery options to fit your needs.</p>
         </div>
+        <div class="feature-card">
+          <div class="feature-ico">＋</div>
+          <h3>Add cash. Add cards.</h3>
+          <p>Link your bank card or MPesa number to top up and withdraw from your PayPal balance.</p>
+        </div>
       </div>
+      <p class="footnote">PayPal is a financial technology company, not a bank, and is not FDIC-insured. FDIC insurance protects against the failure of Synchrony Bank, Member FDIC, not the failure of PayPal.</p>
     </div>
   </section>
 
-  <section id="security" class="land-security">
-    <div class="land-section-inner">
-      <span class="eyebrow">security</span>
-      <h2>Safety and privacy are our priority</h2>
-      <p class="land-lead">Your payments are encrypted and we don't share your full financial info.</p>
-      <div class="security-grid">
-        <div class="sec-item"><b>Encrypted payments</b><span>Every transaction is protected with industry-standard encryption.</span></div>
-        <div class="sec-item"><b>Buyer protection</b><span>Eligible purchases are covered if something goes wrong.</span></div>
-        <div class="sec-item"><b>Fraud monitoring</b><span>We watch your account around the clock and flag anything unusual.</span></div>
-        <div class="sec-item"><b>You're in control</b><span>Set limits, hold suspicious funds, and manage refunds in one place.</span></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- APP BAND -->
   <section class="land-app-band">
-    <div class="land-section-inner app-band-inner">
+    <div class="pp-section-inner app-band-inner">
       <div>
         <h2>All in the PayPal app</h2>
         <p>It's your do-it-all digital wallet. Load up on offers before you shop, track your payments, and manage it all on the go.</p>
       </div>
-      <button class="btn btn-yellow" data-open-auth="register">Get Started</button>
+      <button class="btn btn-yellow" data-open-auth="register">Get the App</button>
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer class="land-footer">
     <div class="land-footer-inner">
+      <div class="foot-top-links">
+        <a href="#" onclick="return false">Help</a>
+        <a href="#" onclick="return false">Contact</a>
+        <a href="#" onclick="return false">Fees</a>
+        <a href="#" onclick="return false">Security Center</a>
+        <a href="#" onclick="return false">Privacy Center</a>
+        <a href="#" onclick="return false">Shop</a>
+        <a href="#" onclick="return false">Apps</a>
+        <a href="#" onclick="return false">Enterprise</a>
+        <a href="#" onclick="return false">Partners</a>
+      </div>
       <div class="foot-cols">
-        <div><h4>Help</h4><a href="#security">Security</a><a href="#sendSmarter">Send money</a><a href="#saveSmarter">Savings</a><a href="#paySmarter">Rewards</a></div>
-        <div><h4>Send &amp; Receive</h4><a href="#sendSmarter">Send money</a><a href="#sendSmarter">Request money</a><a href="#sendSmarter">Load with MPesa</a><a href="#sendSmarter">Bank cards</a></div>
-        <div><h4>Company</h4><a href="#landingView">About</a><a href="#landingView">Blog</a><a href="#landingView">Jobs</a><a href="#landingView">Investor relations</a></div>
-        <div><h4>Legal</h4><a href="#landingView">Privacy</a><a href="#landingView">Cookies</a><a href="#landingView">Terms</a><a href="#landingView">Accessibility</a></div>
+        <div><h4>PayPal</h4><a href="#" onclick="return false">About</a><a href="#" onclick="return false">Newsroom</a><a href="#" onclick="return false">Jobs</a><a href="#" onclick="return false">Investor Relations</a><a href="#" onclick="return false">Government Relations</a></div>
+        <div><h4>Help</h4><a href="#" onclick="return false">Help Center</a><a href="#" onclick="return false">Contact</a><a href="#" onclick="return false">Fees</a><a href="#" onclick="return false">Security Center</a><a href="#" onclick="return false">Privacy Center</a></div>
+        <div><h4>Shop</h4><a href="#" onclick="return false">Shop</a><a href="#" onclick="return false">Apps</a><a href="#" onclick="return false">Enterprise</a><a href="#" onclick="return false">Partners</a><a href="#" onclick="return false">PayPal Debit Card</a></div>
+        <div><h4>Legal</h4><a href="#" onclick="return false">Privacy Statement</a><a href="#" onclick="return false">Cookies</a><a href="#" onclick="return false">Legal</a><a href="#" onclick="return false">Licenses</a><a href="#" onclick="return false">Accessibility</a></div>
       </div>
       <div class="foot-legal">
-        <p>PayPal, Inc. is licensed as a Money Transmitter by the New York State Department of Financial Services. PayPal is a financial technology company, not a bank.</p>
+        <p class="foot-country">🌐 United States</p>
+        <p>PayPal, Inc. is licensed as a Money Transmitter by the New York State Department of Financial Services. PayPal is a financial technology company, not a bank. An account with PayPal is required to send and receive money. A PayPal Balance account is required to hold and use a balance.</p>
         <p>© 1999–2026 PayPal, Inc. All rights reserved.</p>
       </div>
     </div>
@@ -620,26 +775,32 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
 <div id="authView" class="auth-wrap pp-login hidden">
   <header class="auth-header">
     <button class="pp-logo-btn" data-back-home aria-label="Back to PayPal home">
-      <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
-        <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
-        <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
-      </svg>
-      <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+      <img class="pp-mark-img" src="https://www.paypalobjects.com/marketing/web/logos/paypal-mark-color_new.svg" alt="">
+      <img class="pp-wordmark-img" src="https://www.paypalobjects.com/marketing/web/logos/paypal-wordmark-color_new.svg" alt="PayPal">
     </button>
   </header>
 
   <main class="auth-main">
     <div class="auth-card">
-      <form id="loginForm" class="auth-form">
+      <form id="loginForm" class="auth-form" novalidate>
         <h2>Log in to your PayPal account</h2>
-        <label>Email or mobile number
-          <input type="email" id="loginEmail" placeholder="Email or mobile number" required autocomplete="email">
-        </label>
-        <label>Password
-          <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
-        </label>
-        <button type="submit" class="btn btn-primary btn-block">Log In</button>
-        <p class="hint center"><a href="#" onclick="return false">Having trouble logging in?</a></p>
+        <div id="loginEmailStep">
+          <label>Email or mobile number
+            <input type="email" id="loginEmail" placeholder="Email or mobile number" autocomplete="email" required>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="loginNextBtn" style="margin-top:15px">Next</button>
+        </div>
+        <div id="loginPasswordStep" class="hidden">
+          <div class="login-email-chip"><span id="loginEmailChip"></span><button type="button" id="changeEmailBtn" class="link-btn">Change</button></div>
+          <label>Password
+            <span class="pw-wrap">
+              <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password">
+              <button type="button" id="togglePw" class="pw-toggle">Show</button>
+            </span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn" style="margin-top:15px">Log In</button>
+          <p class="hint center"><a href="#" onclick="return false">Having trouble logging in?</a></p>
+        </div>
         <div class="or-divider"><span>or</span></div>
         <button type="button" class="btn btn-ghost-dark btn-block" data-authtab="register">Sign Up</button>
         <p class="hint center">Admin: <b>admin@paypal.com</b> / <b>Admin@1234</b></p>
@@ -683,11 +844,8 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
     <div class="topbar-top">
       <div class="topbar-inner">
         <div class="logo" id="homeLogo">
-          <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
-            <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
-            <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
-          </svg>
-          <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+          <img class="pp-mark-img" src="https://www.paypalobjects.com/marketing/web/logos/paypal-mark-color_new.svg" alt="">
+          <img class="pp-wordmark-img" src="https://www.paypalobjects.com/marketing/web/logos/paypal-wordmark-color_new.svg" alt="PayPal">
         </div>
         <div class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#687173" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#687173" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1311,6 +1469,7 @@ const state = {
   transactions: [],
   dailySpentCents: 0,
   view: 'home',
+  loginStep: 1,
   admin: { users: [], holds: [], transactions: [], stats: null }
 };
 
@@ -1350,10 +1509,22 @@ async function api(path, opts = {}) {
 }
 
 /* ---------- auth ---------- */
+function resetLogin() {
+  const es = $('#loginEmailStep'), ps = $('#loginPasswordStep');
+  if (!es || !ps) return;
+  es.classList.remove('hidden');
+  ps.classList.add('hidden');
+  state.loginStep = 1;
+  const pw = $('#loginPassword');
+  if (pw) { pw.value = ''; pw.type = 'password'; }
+  const tg = $('#togglePw');
+  if (tg) tg.textContent = 'Show';
+}
 function activateAuthTab(tab) {
   $$('.auth-tab').forEach((b) => b.classList.toggle('active', b.dataset.authtab === tab));
   $('#loginForm').classList.toggle('hidden', tab !== 'login');
   $('#registerForm').classList.toggle('hidden', tab !== 'register');
+  if (tab === 'login') resetLogin();
 }
 function showLanding() {
   state.user = null;
@@ -1416,14 +1587,37 @@ function bindAuth() {
 
   $('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (state.loginStep === 1) {
+      const email = $('#loginEmail').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('Enter a valid email or mobile number', 'error'); return; }
+      state.loginStep = 2;
+      $('#loginEmailChip').textContent = email;
+      $('#loginEmailStep').classList.add('hidden');
+      $('#loginPasswordStep').classList.remove('hidden');
+      $('#loginPassword').value = '';
+      setTimeout(() => $('#loginPassword').focus(), 40);
+      return;
+    }
+    if (!$('#loginPassword').value) { toast('Enter your password', 'error'); return; }
     try {
-      await api('/api/login', { method: 'POST', body: { email: $('#loginEmail').value, password: $('#loginPassword').value } });
+      await api('/api/login', { method: 'POST', body: { email: $('#loginEmail').value.trim(), password: $('#loginPassword').value } });
       await refreshMe();
       showApp();
       switchView('home');
       toast('Welcome back, ' + state.user.name.split(' ')[0] + '!', 'success');
-      $('#loginPassword').value = '';
+      resetLogin();
     } catch (err) { toast(err.message, 'error'); }
+  });
+
+  const changeEmail = $('#changeEmailBtn');
+  if (changeEmail) changeEmail.addEventListener('click', () => { resetLogin(); $('#loginEmail').focus(); });
+  const togglePw = $('#togglePw');
+  if (togglePw) togglePw.addEventListener('click', () => {
+    const pw = $('#loginPassword');
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    togglePw.textContent = show ? 'Hide' : 'Show';
+    pw.focus();
   });
 
   $('#registerForm').addEventListener('submit', async (e) => {
@@ -1442,6 +1636,7 @@ function bindAuth() {
   $('#logoutBtn').addEventListener('click', async () => {
     try { await api('/api/logout', { method: 'POST', body: {} }); } catch { /* ignore */ }
     $('#loginForm').reset();
+    resetLogin();
     showLanding();
   });
 }
