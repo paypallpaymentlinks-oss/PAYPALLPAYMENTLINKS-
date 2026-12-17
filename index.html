@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PayPal — Send, Receive & Manage Money</title>
+<title>PayPal: Pay, Send and Save Money with PayPal</title>
+<meta name="description" content="Pay, send, and save smarter with PayPal. Send money to just about anyone, load up with MPesa or a bank card, and manage your balance from one place.">
+<meta name="theme-color" content="#003087">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 56'%3E%3Cpath d='M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z' fill='%23003087'/%3E%3Cpath d='M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z' fill='%23009CDE'/%3E%3C/svg%3E">
 <style>
 :root {
   --navy: #003087;
@@ -359,6 +362,62 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
   .app-band-inner { flex-direction: column; align-items: flex-start; }
 }
 
+/* ================= PAYPAL.COM CLONE REFINEMENTS ================= */
+/* --- paypal.com login / signup page --- */
+.auth-wrap.pp-login { display: block; min-height: 100vh; background: #fff; }
+.auth-header { display: flex; justify-content: center; padding: 20px 24px; border-bottom: 1px solid var(--line); background: #fff; }
+.pp-logo-btn { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; cursor: pointer; padding: 0; }
+.auth-main { display: flex; flex-direction: column; align-items: center; padding: 40px 16px 34px; background: linear-gradient(180deg, #f5f8fc 0%, #ffffff 70%); min-height: calc(100vh - 80px); }
+.pp-login .auth-card { max-width: 430px; border: 1px solid #e3e8ee; border-radius: 16px; padding: 32px 30px; box-shadow: 0 6px 24px rgba(0, 48, 135, .08); margin: 0; }
+.pp-login .auth-form { display: grid; gap: 15px; }
+.pp-login .auth-form h2 { text-align: center; font-size: 24px; color: #001435; margin-bottom: 4px; font-weight: 700; }
+.pp-login .auth-sub.center { text-align: center; margin: -8px 0 2px; }
+.pp-login .hint.center { text-align: center; margin-top: 2px; }
+.pp-login .hint.center a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.pp-login .hint.center a:hover { text-decoration: underline; }
+.or-divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 2px 0; }
+.or-divider::before, .or-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.auth-legal { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.8; }
+.auth-legal a { color: var(--muted); text-decoration: none; }
+.auth-legal a:hover { text-decoration: underline; color: var(--blue); }
+.acct-type { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.auth-form label.acct-opt { display: flex; align-items: flex-start; gap: 8px; border: 1.5px solid #cfd6dd; border-radius: 10px; padding: 10px; cursor: pointer; font-weight: 400; }
+.acct-opt input { width: auto; margin-top: 3px; accent-color: var(--blue); }
+.acct-opt:has(input:checked) { border-color: var(--blue); background: #f2f8fe; }
+.acct-opt span { display: grid; gap: 2px; }
+.acct-opt b { font-size: 13.5px; color: var(--navy); }
+.acct-opt small { color: var(--muted); font-size: 11.5px; line-height: 1.35; }
+
+/* --- paypal.com account header (two rows) --- */
+.topbar-top { background: #fff; border-bottom: 1px solid var(--line); }
+.topbar-nav { background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0,48,135,.04); }
+.topbar-inner { max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 22px; }
+.topbar-nav .topbar-inner { padding-top: 0; padding-bottom: 0; }
+.search-box { flex: 1; max-width: 480px; margin: 0 auto; position: relative; }
+.search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; pointer-events: none; }
+.search-box input { padding: 10px 14px 10px 38px; border-radius: 999px; background: #f4f7fa; border: 1.5px solid #e1e7ee; font-size: 14px; }
+.search-box input:focus { background: #fff; border-color: var(--blue); }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.topbar-nav .nav { gap: 2px; }
+.topbar-nav .nav-btn { border-radius: 0; padding: 14px 16px; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: 14px; }
+.topbar-nav .nav-btn:hover { background: #f4f8fc; border-radius: 0; }
+.topbar-nav .nav-btn.active { background: transparent; color: var(--blue); border-bottom-color: var(--blue); font-weight: 700; }
+
+/* --- dashboard balance actions --- */
+.balance-card.main .bc-split { margin-top: 18px; padding-top: 16px; }
+.bc-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.bc-action { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); color: #fff; font: inherit; font-weight: 600; font-size: 12.5px; padding: 7px 13px; border-radius: 999px; cursor: pointer; transition: background .15s; }
+.bc-action:hover { background: rgba(255,255,255,.26); }
+
+@media (max-width: 760px) {
+  .topbar-top .topbar-inner { flex-wrap: nowrap; padding: 10px 14px; gap: 12px; }
+  .topbar-nav .topbar-inner { padding: 0 8px; }
+  .search-box { display: none; }
+  .topbar-nav .nav { order: 0; flex-basis: auto; }
+  .avatar { width: 30px; height: 30px; font-size: 12px; }
+  .acct-type { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -558,82 +617,98 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
 </div>
 
 <!-- AUTH VIEW -->
-<div id="authView" class="auth-wrap hidden">
-  <div class="auth-brand">
-    <button class="back-link" data-back-home>← Back to paypal.com</button>
-    <div class="auth-logo">
+<div id="authView" class="auth-wrap pp-login hidden">
+  <header class="auth-header">
+    <button class="pp-logo-btn" data-back-home aria-label="Back to PayPal home">
       <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
         <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
         <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
       </svg>
       <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+    </button>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <form id="loginForm" class="auth-form">
+        <h2>Log in to your PayPal account</h2>
+        <label>Email or mobile number
+          <input type="email" id="loginEmail" placeholder="Email or mobile number" required autocomplete="email">
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Log In</button>
+        <p class="hint center"><a href="#" onclick="return false">Having trouble logging in?</a></p>
+        <div class="or-divider"><span>or</span></div>
+        <button type="button" class="btn btn-ghost-dark btn-block" data-authtab="register">Sign Up</button>
+        <p class="hint center">Admin: <b>admin@paypal.com</b> / <b>Admin@1234</b></p>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <h2>Sign up for PayPal</h2>
+        <p class="auth-sub center">The secure way to pay and get paid</p>
+        <div class="acct-type">
+          <label class="acct-opt">
+            <input type="radio" name="acctType" value="Personal" checked>
+            <span><b>Personal</b><small>Send, spend, and manage your money. All from one app.</small></span>
+          </label>
+          <label class="acct-opt">
+            <input type="radio" name="acctType" value="Business">
+            <span><b>Business</b><small>Get paid online, in store, or on the go.</small></span>
+          </label>
+        </div>
+        <label>Full name
+          <input type="text" id="regName" placeholder="Jane Doe" required>
+        </label>
+        <label>Email address
+          <input type="email" id="regEmail" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input type="password" id="regPassword" placeholder="At least 6 characters" minlength="6" required>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        <p class="hint center">By signing up you agree to our Terms of Service.</p>
+        <div class="or-divider"><span>or</span></div>
+        <button type="button" class="btn btn-ghost-dark btn-block" data-authtab="login">Log In</button>
+      </form>
     </div>
-    <h1>The safer, easier way to send and receive money.</h1>
-    <p>Load funds with MPesa or bank cards, pay any PayPal account, and manage every transaction from one dashboard.</p>
-    <ul class="auth-points">
-      <li>✓ Instant transfers to any account</li>
-      <li>✓ MPesa &amp; debit/credit card top-ups</li>
-      <li>✓ Buyer protection &amp; easy refunds</li>
-    </ul>
-  </div>
-
-  <div class="auth-card">
-    <div class="auth-tabs">
-      <button class="auth-tab active" data-authtab="login">Log In</button>
-      <button class="auth-tab" data-authtab="register">Sign Up</button>
-    </div>
-
-    <form id="loginForm" class="auth-form">
-      <h2>Log in to your account</h2>
-      <label>Email address
-        <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email">
-      </label>
-      <label>Password
-        <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
-      </label>
-      <button type="submit" class="btn btn-primary btn-block">Log In</button>
-      <p class="hint">Admin: <b>admin@paypal.com</b> / <b>Admin@1234</b></p>
-    </form>
-
-    <form id="registerForm" class="auth-form hidden">
-      <h2>Create your PayPal account</h2>
-      <p class="auth-sub">Personal account — send, spend, and manage your money. All from one place.</p>
-      <label>Full name
-        <input type="text" id="regName" placeholder="Jane Doe" required>
-      </label>
-      <label>Email address
-        <input type="email" id="regEmail" placeholder="you@example.com" required>
-      </label>
-      <label>Password
-        <input type="password" id="regPassword" placeholder="At least 6 characters" minlength="6" required>
-      </label>
-      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
-      <p class="hint">By signing up you agree to our Terms of Service.</p>
-    </form>
-  </div>
+    <p class="auth-legal"><a href="#" onclick="return false">PayPal</a> · <a href="#" onclick="return false">Privacy</a> · <a href="#" onclick="return false">Cookies</a> · <a href="#" onclick="return false">Terms</a> · <a href="#" onclick="return false">Help</a> · <a href="#" onclick="return false">Contact</a><br>© 1999–2026 PayPal, Inc. All rights reserved.</p>
+  </main>
 </div>
 
 <!-- APP VIEW -->
 <div id="appView" class="hidden">
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="logo" id="homeLogo">
-        <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
-          <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
-          <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
-        </svg>
-        <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+    <div class="topbar-top">
+      <div class="topbar-inner">
+        <div class="logo" id="homeLogo">
+          <svg class="pp-mark" viewBox="0 0 48 56" aria-hidden="true">
+            <path d="M10 4h19c9 0 15 5 14 14-1 9-8 14-17 14h-7l-2 12H7L10 4z" fill="#003087"/>
+            <path d="M18 14h18c8 0 13 5 12 13-1 9-8 13-16 13h-7l-2 11h-10l5-37z" fill="#009CDE"/>
+          </svg>
+          <span class="wordmark"><span class="pay">Pay</span><span class="pal">Pal</span><sup>®</sup></span>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#687173" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#687173" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="searchInput" placeholder="Search PayPal" aria-label="Search PayPal">
+        </div>
+        <div class="userbox">
+          <span class="avatar" id="userAvatar">A</span>
+          <span id="userChip" class="user-chip"></span>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm">Log Out</button>
+        </div>
       </div>
-      <nav class="nav" id="mainNav">
-        <button class="nav-btn active" data-view="home">Home</button>
-        <button class="nav-btn" data-view="send">Send &amp; Request</button>
-        <button class="nav-btn" data-view="wallet">Wallet</button>
-        <button class="nav-btn" data-view="activity">Activity</button>
-        <button class="nav-btn admin-only hidden" data-view="admin">Admin Control</button>
-      </nav>
-      <div class="userbox">
-        <span id="userChip" class="user-chip"></span>
-        <button id="logoutBtn" class="btn btn-ghost btn-sm">Log Out</button>
+    </div>
+    <div class="topbar-nav">
+      <div class="topbar-inner">
+        <nav class="nav" id="mainNav">
+          <button class="nav-btn active" data-view="home">Home</button>
+          <button class="nav-btn" data-view="send">Send and Request</button>
+          <button class="nav-btn" data-view="wallet">Wallet</button>
+          <button class="nav-btn" data-view="activity">Activity</button>
+          <button class="nav-btn admin-only hidden" data-view="admin">Admin Control</button>
+        </nav>
       </div>
     </div>
   </header>
@@ -657,6 +732,12 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
           <div class="bc-split">
             <div><small>Available</small><b id="balAvail">KES 0.00</b></div>
             <div><small>On hold</small><b id="balHeld">KES 0.00</b></div>
+          </div>
+          <div class="bc-actions">
+            <button class="bc-action" data-goto="send">↑ Send</button>
+            <button class="bc-action" data-goto="wallet">＋ Add money</button>
+            <button class="bc-action" data-goto="wallet">⇄ Transfer</button>
+            <button class="bc-action" data-goto="activity">≡ Activity</button>
           </div>
         </div>
         <div class="quick-card">
@@ -898,7 +979,7 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
   function cu() { return state.session ? state.users.find((u) => u.id === state.session) || null : null; }
   function pub(u) {
     return {
-      id: u.id, name: u.name, email: u.email, is_admin: !!u.is_admin,
+      id: u.id, name: u.name, email: u.email, is_admin: !!u.is_admin, account_type: u.account_type || 'Personal',
       balance_cents: u.balance_cents, held_cents: u.held_cents, total_cents: u.balance_cents + u.held_cents,
       single_limit_cents: u.single_limit_cents, daily_limit_cents: u.daily_limit_cents,
       status: u.status, mpesa_phone: u.mpesa_phone, created_at: u.created_at
@@ -957,7 +1038,7 @@ input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow
       if (password.length < 6) fail(400, 'Password must be at least 6 characters');
       if (findEmail(email)) fail(409, 'An account with this email already exists');
       const nu = {
-        id: ++state.seq.user, name, email, passHash: hashPw(password), is_admin: false,
+        id: ++state.seq.user, name, email, passHash: hashPw(password), is_admin: false, account_type: body.account_type === 'Business' ? 'Business' : 'Personal',
         balance_cents: 0, held_cents: 0, single_limit_cents: 5000000, daily_limit_cents: 20000000,
         status: 'active', mpesa_phone: null, created_at: nowSql()
       };
@@ -1327,7 +1408,7 @@ async function refreshMe() {
 }
 
 function bindAuth() {
-  $$('.auth-tab').forEach((btn) => btn.addEventListener('click', () => activateAuthTab(btn.dataset.authtab)));
+  $$('[data-authtab]').forEach((btn) => btn.addEventListener('click', () => activateAuthTab(btn.dataset.authtab)));
 
   // landing page -> auth screen
   $$('[data-open-auth]').forEach((btn) => btn.addEventListener('click', () => showAuth(btn.dataset.openAuth)));
@@ -1348,7 +1429,8 @@ function bindAuth() {
   $('#registerForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
-      await api('/api/register', { method: 'POST', body: { name: $('#regName').value, email: $('#regEmail').value, password: $('#regPassword').value } });
+      const acctEl = document.querySelector('input[name="acctType"]:checked');
+      await api('/api/register', { method: 'POST', body: { name: $('#regName').value, email: $('#regEmail').value, password: $('#regPassword').value, account_type: acctEl ? acctEl.value : 'Personal' } });
       await refreshMe();
       showApp();
       switchView('home');
@@ -1375,6 +1457,10 @@ function bindNav() {
     if (g) switchView(g.dataset.goto);
   });
   $('#homeLogo').addEventListener('click', () => switchView('home'));
+  const search = $('#searchInput');
+  if (search) search.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { state.searchQuery = search.value.trim().toLowerCase(); switchView('activity'); }
+  });
 }
 
 function switchView(view) {
@@ -1399,6 +1485,9 @@ function renderAll() {
 function renderHeader() {
   const u = state.user;
   $('#userChip').textContent = u.name;
+  const initials = u.name.trim().split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase() || 'P';
+  const av = $('#userAvatar');
+  if (av) av.textContent = initials;
   $$('.admin-only').forEach((el) => el.classList.toggle('hidden', !u.is_admin));
 }
 
@@ -1643,7 +1732,16 @@ function bindActivity() {
 
 function renderActivity() {
   if (!state.user) return;
-  $('#allTx').innerHTML = txTable(state.transactions, { perspectiveId: state.user.id, allowRefund: true });
+  let list = state.transactions;
+  const q = (state.searchQuery || '').trim().toLowerCase();
+  if (q && state.view === 'activity') {
+    list = list.filter((t) => {
+      const m = txMeta(t, state.user.id);
+      return [m.title, m.sub, t.ref, t.from_email, t.to_email, t.type, t.status].join(' ').toLowerCase().includes(q);
+    });
+  }
+  $('#allTx').innerHTML = (q && state.view === 'activity' ? `<p class="hint">Showing results for “${esc(q)}”</p>` : '')
+    + txTable(list, { perspectiveId: state.user.id, allowRefund: true });
 }
 
 /* ---------- admin ---------- */
@@ -1783,7 +1881,7 @@ function renderAdmin() {
   const usersRows = users.map((u) => {
     const lim = (v) => (v > 0 ? money(v) : 'Unlimited');
     return `<tr>
-      <td><div class="tx-title">${esc(u.name)} ${u.is_admin ? '<span class="badge badge-blue">Admin</span>' : ''}</div><div class="tx-sub">${esc(u.email)} · ID ${u.id}</div></td>
+      <td><div class="tx-title">${esc(u.name)} ${u.is_admin ? '<span class="badge badge-blue">Admin</span>' : `<span class="badge badge-grey">${esc(u.account_type || 'Personal')}</span>`}</div><div class="tx-sub">${esc(u.email)} · ID ${u.id}</div></td>
       <td>${money(u.balance_cents)}</td>
       <td>${u.held_cents ? `<span class="badge badge-amber">${money(u.held_cents)}</span>` : money(0)}</td>
       <td class="tx-sub">${lim(u.single_limit_cents)} / ${lim(u.daily_limit_cents)}</td>
